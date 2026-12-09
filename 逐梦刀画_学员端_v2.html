@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7HGa/Jbkd5kOED3nUx77ynqBjjucPE/w61WUMKMuAQg='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FKWtKrnK7/IXcUsHVM+8gAT6s6MnLLA4aY3PsfLMxhI='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="逐梦刀画学员端 v2：由 19群-38期 Excel 归档数据驱动，展示学员个人画像、成长档案与个性化点评。数据仅保存在本机。">
 <title>逐梦刀画 · 学员端 v2</title>
@@ -144,6 +144,11 @@ const ZM = (() => {
   };
 
   /* ---------- 3. 学员画像 + 进步轨迹 ---------- */
+  function parseRecord(c) {
+    return c.source === 'diagnosis-confirmed'
+      ? {praise:'', improve:c.text, praiseDims:[], improveDims:c.improveDims || []}
+      : parseCritique(c.text);
+  }
   function sortByTime(list, key) {
     return list.slice().sort((a, b) => String(a[key]).localeCompare(String(b[key])));
   }
@@ -188,7 +193,7 @@ const ZM = (() => {
     const daily = db.daily.find(d => d.studentId === studentId);
     const notes = notesOf(db, studentId);
     const crits = works.flatMap(w => w.critiques.map(c => ({
-      work: w, crit: c, parsed: parseCritique(c.text), date: c.commentedAt || w.collectedAt
+      work: w, crit: c, parsed: parseRecord(c), date: c.commentedAt || w.collectedAt
     })));
     const praiseCount = {}, improveCount = {}, improveWeight = {};
     for (const c of crits) {
@@ -205,7 +210,7 @@ const ZM = (() => {
     if (crits.length >= 2) {
       const last = crits[crits.length - 1].parsed;
       const prev = crits[crits.length - 2].parsed;
-      for (const d of prev.improveDims) if (!last.improveDims.includes(d)) improved.push(d);
+      // 不从“本次没再提”推断“已改善”；只有老师对照原图确认后才可写进步。
     }
     const focus = Object.entries(improveWeight).sort((a, b) => b[1] - a[1])[0];
     const activeDays = daily ? Object.keys(daily.days).length : 0;
@@ -225,13 +230,13 @@ const ZM = (() => {
   /* ---------- 3.5 轨迹上下文：为「上次问题 → 本次变化」提供事实依据 ---------- */
   /* 取该学员在当前作品之前、最近一幅「已有点评」的作品作为比较基线。 */
   function historyContext(db, overlay, studentId, work) {
-    const works = worksOf(db, studentId, overlay, true);
+    const works = worksOf(db, studentId, overlay, false);
     const curKey = work.sortKey != null ? work.sortKey : 1e9;
     const before = works.filter(w => w.id !== work.id && w.critique &&
       (w.sortKey != null ? w.sortKey : 1e9) <= curKey);
     const prev = before.length ? before[before.length - 1] : null;
     if (!prev) return { hasPrev: false, prev: null, prevTitle: null, prevDims: [], prevProblemHead: '' };
-    const parsed = parseCritique(prev.critique.text);
+    const parsed = parseRecord(prev.critique);
     return {
       hasPrev: true, prev, prevCrit: prev.critique,
       prevTitle: workTitle(prev).replace(/^《|》$/g, ''),
@@ -358,8 +363,8 @@ const ZM = (() => {
     for (const d of drafts) {
       if (includeDrafts || d.status === '已发送') {
         base.push({ id: d.id, workId: d.workId, studentId: d.studentId,
-                    commentedAt: d.createdAt, status: d.status, source: 'ai-draft',
-                    style: d.style, text: d.text });
+                    commentedAt: d.createdAt, status: d.status, source: d.source || 'ai-draft',
+                    style: d.style, text: d.text, praiseDims: d.praiseDims, improveDims: d.improveDims });
       }
     }
     return base;
@@ -381,7 +386,7 @@ const ZM = (() => {
   }
 
   return { DIMS, DIM_KEYWORDS, LIB, OVERLAY_KEY,
-           tagDims, parseCritique, buildProfile, worksOf, composeDraft, selfCheck,
+           tagDims, parseCritique, parseRecord, buildProfile, worksOf, composeDraft, selfCheck,
            historyContext, progressSentence,
            loadOverlay, saveOverlay, addDraft, addWork, freshOverlay, allCritiques, allWorks,
            maskPhone, critWithTitle, workTitle, workDate, sortWorks, notesOf };
@@ -392,7 +397,7 @@ const DB = {"meta":{"group":"19群","cohort":"38期","month":"2026-08~10","sourc
 /* ===================== 学员端应用 ===================== */
 const app = document.getElementById('app'), notice = document.getElementById('notice');
 let toastTimer;
-const overlay = ZM.loadOverlay();   // 与客户中心共享同一 localStorage（同源时自动同步）
+let overlay = ZM.loadOverlay();   // 与客户中心共享同一 localStorage（同源时自动同步）
 
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
@@ -465,8 +470,8 @@ function workImage(w, tall) {
 }
 function dateShort(t) { return (t || '').slice(5, 16); }
 function critiqueCard(db, crit) {
-  const isDraft = crit.source === 'ai-draft';
-  const parsed = ZM.parseCritique(crit.text);
+  const isDraft = ['ai-draft','diagnosis-confirmed'].includes(crit.source);
+  const parsed = ZM.parseRecord(crit);
   const dims = [...new Set([...parsed.praiseDims.filter(d => !parsed.improveDims.includes(d)).map(d => d + ' ✓'), ...parsed.improveDims.map(d => d + ' ↑')])];
   return el('article', { class: 'critique-card' + (isDraft ? ' draft' : '') },
     el('div', { class: 'row between', style: 'margin-bottom:8px' },
@@ -514,7 +519,7 @@ function pageArchive(profile, db) {
   const items = [];
   for (const w of profile.works) {
     items.push({ sk: w.sortKey || 0, dateText: workDate(w), kind: '作品提交', title: '提交了 ' + workTitle(w), body: '从学习群发到老师，归档进个人成长档案。', work: w, grow: false });
-    for (const c of w.critiques) items.push({ sk: (w.sortKey || 0) + 0.5, dateText: dateShort(c.commentedAt) || workDate(w), kind: '老师点评', title: (c.source === 'ai-draft' ? '老师给了新点评' : '老师点评了这幅作品'), body: c.text, work: w, crit: c, grow: true });
+    for (const c of w.critiques) items.push({ sk: (w.sortKey || 0) + 0.5, dateText: dateShort(c.commentedAt) || workDate(w), kind: '老师点评', title: (['ai-draft','diagnosis-confirmed'].includes(c.source) ? '老师给了新点评' : '老师点评了这幅作品'), body: c.text, work: w, crit: c, grow: true });
   }
   items.sort((x, y) => x.sk - y.sk);
   return el('div', {},
@@ -561,7 +566,7 @@ function pageWorkDetail(profile, db, workId) {
   if (!w) return el('div', {}, el('div', { class: 'card empty' }, el('h3', {}, '没有找到这幅作品'), a('返回我的作品', 'works', 'btn')));
   const parsed = w.critique ? ZM.parseCritique(w.critique.text) : null;
   const priorImprove = [];
-  profile.works.forEach(x => { if (x.id !== w.id) x.critiques.forEach(c => priorImprove.push(...ZM.parseCritique(c.text).improveDims)); });
+  profile.works.forEach(x => { if (x.id !== w.id) x.critiques.forEach(c => priorImprove.push(...ZM.parseRecord(c).improveDims)); });
   const priorUnique = [...new Set(priorImprove)];
   return el('div', {},
     a([icon('back'), '返回我的作品'], 'works', 'back'),
@@ -616,6 +621,112 @@ function render() {
   document.title = '逐梦学员端 · ' + profile.student.name + '的成长档案';
 }
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+// Inserted into each page's existing hashed script; no credentials are sent to the browser.
+const INTEGRATION_LOCAL = location.protocol === 'http:' && location.hostname === '127.0.0.1';
+const INTEGRATION_TOKEN = '__TOKEN__';
+async function integrationApi(path, payload) {
+  if (!INTEGRATION_LOCAL) throw Error('请先双击“启动接入版.cmd”，从本机工作台使用豆包。');
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json','X-Diagnostic-Token':INTEGRATION_TOKEN}, body:JSON.stringify(payload)});
+  const result = await r.json();
+  if (!r.ok) throw Error(result.error || '操作未完成');
+  return result;
+}
+function integrationPayload(d) {
+  return {id:d.diagnosisRecordId,work_id:d.workId,student_id:d.studentId,
+    text:d.text,fingerprint:d.approvalFingerprint};
+}
+async function validateIntegratedDrafts() {
+  if (!INTEGRATION_LOCAL) return;
+  const drafts = overlay.drafts.filter(d=>d.source==='diagnosis-confirmed');
+  if (!drafts.length) return;
+  let statuses = {};
+  for(let n=0;n<drafts.length;n+=80){
+    const ids = [...new Set(drafts.slice(n,n+80).map(d=>d.diagnosisRecordId))];
+    const r = await fetch('/api/approval-status?ids='+encodeURIComponent(ids.join(',')));
+    if(!r.ok)throw Error('无法核对诊断审核状态');
+    Object.assign(statuses,await r.json());
+  }
+  let changed = false;
+  for(const d of drafts){
+    const s=statuses[d.diagnosisRecordId];
+    if(!s?.valid || s.fingerprint!==d.approvalFingerprint || s.context?.work_id!==d.workId || s.context?.student_id!==d.studentId){
+      if(d.status!=='需重新审核'){d.status='需重新审核';changed=true;}
+    }
+  }
+  if(changed && !ZM.saveOverlay(overlay))throw Error('审核状态未能保存，请刷新后核对');
+}
+async function publishIntegratedDraft(d) {
+  try {
+    const verified=JSON.stringify(integrationPayload(d));
+    if(d.source==='diagnosis-confirmed') await integrationApi('/api/validate-publish',integrationPayload(d));
+    if(!confirm('确认审核这条点评，并展示到本机学员端？这不会发送飞书或微信消息。'))return;
+    // A focus/storage event may have replaced overlay while validation was pending.
+    const current=overlay.drafts.find(row=>row.id===d.id);
+    if(!current || JSON.stringify(integrationPayload(current))!==verified)throw Error('草稿已变化，请重新核对后发布。');
+    const previous=current.status;
+    current.status='已发送';current.publishedAt=new Date().toISOString();
+    if(!persist()){current.status=previous;throw Error('保存失败，点评尚未发布。');}
+    render();toast('已展示到同一浏览器的本机学员端。');
+  }catch(e){toast(e.message);}
+}
+function diagnosisPanel(st,work) {
+  const panel=el('section',{class:'card diagnosis-integration',style:'margin-top:16px'},
+    el('h3',{},'豆包诊断与人工选点'),
+    el('p',{class:'hint',style:'margin:8px 0'},'先检查当前画面，再人工确认问题与动作；确认稿返回草稿看板，审核后才向本机学员端展示。'));
+  const status=el('p',{class:'hint',role:'status'});
+  const frame=el('iframe',{title:'当前作品的豆包诊断与人工选点',style:'width:100%;height:1100px;border:1px solid var(--line);border-radius:10px;margin-top:12px',hidden:true});
+  const open=btn('打开当前作品的诊断面板',async()=>{
+    open.disabled=true;
+    try {
+      await integrationApi('/api/context',{work_id:work.id,student_id:st.id,title:workTitle(work)});
+      frame.src='/diagnostic?work='+encodeURIComponent(work.id)+'&student='+encodeURIComponent(st.id);
+      frame.hidden=false;status.textContent='已绑定这位学员和这幅作品。生成诊断或点评会调用豆包并按量计费。';
+    }catch(e){status.textContent=e.message;open.disabled=false;}
+  },'btn small');
+  if(!INTEGRATION_LOCAL){open.disabled=true;status.textContent='当前是离线展示页。请先双击交付包中的“启动接入版.cmd”，再从本机地址使用豆包。';}
+  panel.append(open,status,frame);
+  const listener=async event=>{
+    if(event.origin!==location.origin || event.source!==frame.contentWindow || !frame.isConnected)return;
+    if(event.data?.type==='zhumeng-diagnosis-height'){
+      const height=event.data.height;
+      if(Number.isFinite(height))frame.style.height=Math.max(800,Math.min(7000,height))+'px';
+      return;
+    }
+    if(event.data?.type!=='zhumeng-import-approved')return;
+    const request=event.data;
+    if(request.work_id!==work.id || request.student_id!==st.id)return;
+    try {
+      const draft=await integrationApi('/api/import',{id:request.id,work_id:work.id,student_id:st.id});
+      const previous=JSON.parse(JSON.stringify(overlay));
+      const existing=overlay.drafts.findIndex(d=>d.id===draft.id);
+      if(existing>=0){
+        if(overlay.drafts[existing].approvalFingerprint===draft.approvalFingerprint){status.textContent='这份确认稿已经导入，请到草稿看板查看。';return;}
+        if(!confirm('确认以新版人工确认稿替换此记录的旧草稿？替换后需要重新审核发布。'))return;
+        overlay.drafts[existing]=draft;
+      }else overlay.drafts.unshift(draft);
+      if(!persist()){overlay=previous;throw Error('浏览器保存失败，未完成导入。请下载确认稿备份。');}
+      status.textContent='确认稿已保存为待审草稿。到“草稿看板”核对并发布到本机学员端。';
+      toast('已导入草稿看板，尚未发布。');
+    }catch(e){status.textContent=e.message;}
+  };
+  window.addEventListener('message',listener);
+  // Unmounting prevents stale frames from importing to another selected work.
+  new MutationObserver((_,observer)=>{if(!panel.isConnected){window.removeEventListener('message',listener);observer.disconnect();}}).observe(document.getElementById('app'),{childList:true,subtree:true});
+  return panel;
+}
+async function integrationRefresh() {
+  overlay=ZM.loadOverlay();
+  try{await validateIntegratedDrafts();}
+  catch(e){
+    // Fail closed for diagnostic publications when current approval cannot be checked.
+    for(const d of overlay.drafts)if(d.source==='diagnosis-confirmed'&&d.status==='已发送')d.status='需重新审核';
+    if(typeof storageWarning!=='undefined')storageWarning='暂时无法核对诊断审核状态，请刷新后再发布。';
+  }
+  render();
+}
+window.addEventListener('storage',e=>{if(e.key===ZM.OVERLAY_KEY)integrationRefresh();});
+window.addEventListener('focus',()=>integrationRefresh());
+
 if (!location.hash) history.replaceState(null, '', '#/home');
-render();
+integrationRefresh();
 </script></body></html>

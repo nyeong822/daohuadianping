@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+*-key.xml
+诊断记录/
+启动日志.txt

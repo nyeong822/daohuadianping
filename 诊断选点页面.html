@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>逐梦刀画 · 八维诊断与人工选点</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2ef;color:#243b33;font:15px/1.65 "Microsoft YaHei",sans-serif}header{padding:22px 32px;border-bottom:1px solid #ccdcd2;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px}h1{font-size:23px;margin:0;color:#155b50}h2{font-size:18px;color:#155b50;margin:0 0 12px}h3{font-size:15px;margin:0 0 7px}p{margin:6px 0}.sub,.note{font-size:12px;color:#667c6e}.steps{font-size:13px;color:#356755}main{max-width:1400px;margin:24px auto;padding:0 22px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px}.panel{background:white;border:1px solid #d5e1d9;border-radius:8px;padding:20px;margin-bottom:18px}.preview{width:100%;max-height:350px;object-fit:contain;background:#f1f4f2;margin-top:12px;display:block}.hint{padding:12px;border-left:3px solid #b5954b;background:#faf6ec;font-size:13px;margin:12px 0}button{font:inherit;font-size:14px;padding:8px 14px;background:#176357;border:1px solid #176357;color:white;border-radius:4px;cursor:pointer}button.secondary{background:white;color:#176357}button:disabled{opacity:.45;cursor:default}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0 0}input,select,textarea{font:inherit;font-size:14px;border:1px solid #b9cbc0;border-radius:4px;padding:8px;width:100%;background:white;color:#243b33}input[type=file]{font-size:12px}textarea{min-height:76px;resize:vertical}label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}.dimensions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dimension{border:1px solid #d6e1da;border-radius:5px;padding:13px;min-width:0}.dimension .state{font-size:12px;color:#85682c}.candidate{display:block;width:100%;text-align:left;background:#f7faf7;color:#263d32;border:1px solid #cbded1;margin-top:10px;padding:12px;overflow-wrap:anywhere}.candidate.active{outline:2px solid #176357;background:#eaf5ed}.candidate p{font-size:13px}.candidate small{display:block;color:#687b6c}.editor{margin-top:18px;border-top:1px solid #d9e3dd;padding-top:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{white-space:pre-wrap;color:#805c1a;padding:8px 0;overflow-wrap:anywhere}.result{white-space:pre-wrap}.elements{padding:9px 12px;background:#f2f7f2;margin:10px 0;font-size:13px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}a{color:#176357}pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:900px){main{grid-template-columns:1fr}.dimensions,.row{grid-template-columns:1fr}header{padding:17px;flex-direction:column;align-items:flex-start}main{padding:0 12px;margin:12px auto}}
+</style></head><body>
+<header><div><h1>逐梦刀画 · 八维诊断与人工选点</h1><div class="sub">逐维度观察，保留证据与反证，由人决定主问题</div></div><div class="steps">上传 → 诊断 → 人工选点 / 否决 → 生成草稿 → 人工定稿</div></header>
+<main><aside>
+<section class="panel"><h2>1. 作品</h2><input id="image" type="file" accept="image/png,image/jpeg,image/webp"><img class="preview" id="preview" alt="学员作品" hidden><p class="note">上传学员作品，最长边建议不超过4000像素。</p><div class="buttons"><button id="diagnose" disabled>生成八维诊断书</button></div><p class="note">此按钮调用一次豆包图像模型，按用量计费。</p></section>
+<section class="panel"><h2>已保存的工作</h2><select id="history"><option value="">选择历史记录</option></select><div class="buttons"><button id="refresh" class="secondary">刷新记录</button><button id="download" class="secondary" disabled>下载完整记录</button></div><p class="note">否决、修改和审核均保存在这台电脑；不自动作为专业训练标签。</p></section>
+<section class="panel"><h2>当前状态</h2><div id="status" class="status" role="status">上传一幅作品开始，或打开历史记录。</div><div id="usage" class="note"></div></section>
+</aside><div>
+<section class="panel"><h2>2. 八维诊断书</h2><p class="note">维度检查全覆盖；候选只在有依据时提出。以下都是模型观察，尚未经人工核实。</p><div id="elements" class="elements" hidden></div><div id="dimensions" class="dimensions"></div><div id="noDiagnosis" class="hint">尚未生成诊断书。允许“未发现问题”“证据不足”，不要求每个维度都有缺点。</div>
+<div class="editor"><h3>人工决定</h3><label for="reviewer">记录人</label><input id="reviewer" maxlength="120" placeholder="填写姓名或项目成员称呼"><label for="reason">否决原因 / 修改说明</label><textarea id="reason" maxlength="1200" placeholder="例如：原图已有过渡；选错主要问题；动作需要调整"></textarea>
+<div class="buttons"><button id="rejectAll" class="secondary" disabled>没有合格候选，转人工</button></div>
+<div id="selectionEditor" hidden><div id="selectedName" class="hint"></div>
+<div class="row"><div><label for="location">问题位置</label><input id="location" maxlength="800"></div><div><label for="object">对象 / 元素</label><input id="object" maxlength="800"></div></div>
+<label for="fact">需要调整的现象</label><textarea id="fact" maxlength="800"></textarea><label for="evidence">图片依据</label><textarea id="evidence" maxlength="800"></textarea>
+<div id="candidateWarnings" class="hint" hidden></div>
+<label for="instruction">一个核心动作</label><textarea id="instruction" maxlength="500" placeholder="说清改哪里、怎么操作、保留哪些已有处理"></textarea><label for="effect">预期效果</label><input id="effect" maxlength="500">
+<fieldset style="border:1px solid #cbded1;margin-top:16px"><legend>采用前的三个判断</legend>
+<p class="note">可见现象不一定是缺点；不确定时不勾选，可直接否决或转人工。以下确认由记录人负责，不代表专业老师已验收。</p>
+<label><input type="checkbox" id="factSupported" style="width:auto"> 已核对原图：这是有证据的改进问题，已考虑合理画法或风格差异</label>
+<label><input type="checkbox" id="priorityConfirmed" style="width:auto"> 已比较整幅作品：这处问题值得优先调整</label>
+<label><input type="checkbox" id="actionExecutable" style="width:auto"> 修改动作具体可执行，且会保留已有的合理处理</label>
+</fieldset>
+<div class="buttons"><button id="saveSelection">保存采用 / 修改</button><button id="reject" class="secondary">否决这一候选</button></div></div>
+<div class="buttons"><button id="compose" disabled>根据已确认选点生成点评</button></div><p class="note">生成点评会再调用一次模型。否决和保存人工修改不调用模型。</p></div></section>
+<section class="panel"><h2>3. 点评草稿与人工定稿</h2><div id="draft" class="result">等待人工选点。</div><div id="finalEditor" hidden><label for="finalText">审核或修改学员点评</label><textarea id="finalText" maxlength="500" style="min-height:130px"></textarea><div class="buttons"><button id="approve">保存人工确认稿</button><button id="exportText" class="secondary" disabled>下载确认稿</button></div></div>
+<details style="margin-top:16px"><summary>查看操作记录</summary><pre id="events">尚无记录</pre></details></section>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), TOKEN='__TOKEN__';
+const stateNames={candidate:'有候选，待确认',no_issue_observed:'未发现明确问题',insufficient_evidence:'证据不足',not_applicable:'不适用'};
+const statusNames={diagnosing:'诊断中',awaiting_selection:'等待人工选点',diagnosis_failed:'诊断未完成',selected:'已保存人工选点',rejected:'已否决，转人工',composing:'点评生成中',composition_failed:'点评生成失败',composition_blocked:'证据冲突，需人工处理',awaiting_final_review:'草稿待人工审核',human_approved:'人工定稿已保存'};
+let file=null, record=null, candidate=null, busy=false, previewURL=null, selectionDirty=false;
+const checkIds=['factSupported','priorityConfirmed','actionExecutable'];
+function reviewChecks(){return {fact_supported:$('factSupported').checked,priority_confirmed:$('priorityConfirmed').checked,action_executable:$('actionExecutable').checked};}
+function savedChecksComplete(){const x=record?.selection?.review_checks;return x&&x.fact_supported===true&&x.priority_confirmed===true&&x.action_executable===true;}
+function el(tag,txt,cls){const x=document.createElement(tag);x.textContent=txt;if(cls)x.className=cls;return x;}
+function candidates(){return (record?.diagnosis?.dimensions||[]).flatMap(d=>d.candidates.map(c=>({...c,dimension:d.dimension})));}
+function fields(){return {location:$('location').value,object:$('object').value,fact:$('fact').value,evidence:$('evidence').value,action:{instruction:$('instruction').value,effect:$('effect').value}};}
+function originalFields(c){return {location:c.location,object:c.object,fact:c.fact,evidence:c.evidence,action:{instruction:c.action.instruction,effect:c.action.effect}};}
+function selectionChanged(){selectionDirty=true;checkIds.forEach(id=>$(id).checked=false);$('compose').disabled=true;$('status').textContent='内容已修改，请重新核对三个判断并保存。';}
+for(const id of ['location','object','fact','evidence','instruction','effect'])$(id).addEventListener('input',selectionChanged);
+for(const id of checkIds)$(id).addEventListener('change',()=>{selectionDirty=true;$('compose').disabled=true;});
+function buttons(){
+ document.querySelectorAll('button,input,textarea,select').forEach(x=>x.disabled=busy);
+ if(busy)return;
+ $('diagnose').disabled=!file;
+ $('download').disabled=!record;
+ $('rejectAll').disabled=!record?.diagnosis;
+ $('compose').disabled=record?.status!=='selected'||!savedChecksComplete()||selectionDirty;
+ $('exportText').disabled=record?.status!=='human_approved';
+ document.querySelectorAll('.candidate').forEach(x=>x.disabled=false);
+}
+function clear(){record=null;candidate=null;selectionDirty=false;checkIds.forEach(id=>$(id).checked=false);$('candidateWarnings').hidden=true;$('dimensions').replaceChildren();$('noDiagnosis').hidden=false;$('elements').hidden=true;$('selectionEditor').hidden=true;$('finalEditor').hidden=true;$('draft').textContent='等待人工选点。';$('events').textContent='尚无记录';$('usage').textContent='';$('compose').disabled=true;buttons();}
+function showCandidate(c){
+ candidate=c;
+ selectionDirty=true;checkIds.forEach(id=>$(id).checked=false);
+ const warnings=record.candidate_checks?.[c.id]?.wording_warnings||[];
+ $('candidateWarnings').hidden=!warnings.length;$('candidateWarnings').textContent=warnings.join('\n');
+ $('finalEditor').hidden=true;$('draft').textContent='请先保存当前选点，再生成新的点评草稿。';
+ $('selectionEditor').hidden=false;$('selectedName').textContent=`${c.dimension} · ${c.id}（候选观察待核实）`;
+ const v=originalFields(c);for(const k of ['location','object','fact','evidence'])$(k).value=v[k];
+ $('instruction').value=v.action.instruction;$('effect').value=v.action.effect;
+ document.querySelectorAll('.candidate').forEach(x=>x.classList.toggle('active',x.dataset.id===c.id));
+ if(record.selection?.candidate?.id===c.id&&record.selection.confirmed){const s=record.selection.confirmed;for(const k of ['location','object','fact','evidence'])$(k).value=s[k];$('instruction').value=s.action.instruction;$('effect').value=s.action.effect;}
+ $('compose').disabled=true;
+ $('status').textContent='请核对证据与对应动作，保存人工采用或修改决定。';
+}
+function draw(data){
+ record=data;candidate=null;selectionDirty=false;checkIds.forEach(id=>$(id).checked=false);$('dimensions').replaceChildren();$('selectionEditor').hidden=true;$('finalEditor').hidden=true;
+ $('status').textContent=(statusNames[data.status]||data.status)+(data.source_note?'\n'+data.source_note:'')+(data.error?'\n'+data.error:'');
+ $('noDiagnosis').hidden=!!data.diagnosis;
+ const elements=data.diagnosis?.elements||[];$('elements').hidden=!elements.length;$('elements').textContent='画面元素：'+elements.map(x=>x.name+'（'+x.location+'）').join('；');
+ for(const d of data.diagnosis?.dimensions||[]){
+  const box=el('div','','dimension');box.append(el('h3',d.dimension),el('div',stateNames[d.status]||d.status,'state'),el('p',d.observation));
+  for(const c of d.candidates){const card=el('button','','candidate');card.type='button';card.dataset.id=c.id;
+   card.append(el('strong',c.object+' · '+c.fact),el('p','位置：'+c.location),el('p','证据：'+c.evidence),el('p','反证检查：'+c.counterevidence),el('small','影响：'+c.impact),el('p','候选动作：'+(c.action.instruction||'暂未给出，需人工补充')));
+   for(const warning of data.candidate_checks?.[c.id]?.wording_warnings||[])card.append(el('p',warning,'state'));
+   card.onclick=()=>showCandidate({...c,dimension:d.dimension});box.append(card);}
+  $('dimensions').append(box);
+ }
+ const comp=data.composition;
+ $('draft').textContent=data.final?.student_review||comp?.student_review||(comp?.blocked?'模型复核未通过：'+comp.blocked_reason:'等待人工选点。');
+ if(data.status==='awaiting_final_review'||data.status==='human_approved'){$('finalEditor').hidden=false;$('finalText').value=data.final?.student_review||comp.student_review;$('approve').hidden=data.status==='human_approved';}
+ $('events').textContent=JSON.stringify(data.events,null,2);
+ const logs=[data.diagnosis_call,...(comp?.call?[comp.call]:[])].filter(Boolean);
+ $('usage').textContent=logs.map(x=>(x.stage==='diagnosis'?'诊断':'点评')+'：'+(x.usage?.total_tokens??'用量待核对')+' tokens · '+x.model+' · '+x.elapsed_seconds+'秒').join('\n');
+ buttons();
+}
+async function api(path,payload){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Diagnostic-Token':TOKEN},body:JSON.stringify({...payload,...binding()})});const value=await r.json();if(!r.ok)throw Error(value.error||'请求失败');return value;}
+async function task(fn){if(busy)return;busy=true;buttons();try{await fn();await history();}catch(e){$('status').textContent=e.message;}finally{busy=false;buttons();}}
+async function history(){const response=await fetch(boundUrl('/api/history'));if(!response.ok)throw Error('历史记录加载失败');const rows=await response.json();const options=[el('option','选择历史记录')];options[0].value='';for(const r of rows){const option=el('option',r.id+' · '+(statusNames[r.status]||r.status));option.value=r.id;options.push(option);}$('history').replaceChildren(...options);if(record)$('history').value=record.id;}
+$('image').onchange=()=>{file=$('image').files[0]||null;clear();if(previewURL)URL.revokeObjectURL(previewURL);$('preview').hidden=!file;if(file){previewURL=URL.createObjectURL(file);$('preview').src=previewURL;}$('status').textContent=file?'已选新作品，旧诊断和点评已清空。':'未选择作品。';buttons();};
+const encode=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f);});
+$('diagnose').onclick=()=>task(async()=>{const input=file;clear();$('status').textContent='正在逐维度诊断，请稍候…';draw(await api('/api/diagnose',{image:await encode(input)}));});
+$('saveSelection').onclick=()=>task(async()=>{if(!candidate)return;const review_checks=reviewChecks();if(!Object.values(review_checks).every(x=>x===true))throw Error('请先完成三个判断；不确定时可否决或转人工。');const edited=fields();const decision=JSON.stringify(edited)===JSON.stringify(originalFields(candidate))?'accepted':'edited';const result=await api('/api/feedback',{id:record.id,candidate_id:candidate.id,decision,edited,reason:$('reason').value,reviewer:$('reviewer').value,review_checks});draw(result);});
+$('reject').onclick=()=>task(async()=>{if(!candidate)return;draw(await api('/api/feedback',{id:record.id,candidate_id:candidate.id,decision:'rejected',reason:$('reason').value,reviewer:$('reviewer').value}));});
+$('rejectAll').onclick=()=>task(async()=>{draw(await api('/api/feedback',{id:record.id,decision:'reject_all',reason:$('reason').value,reviewer:$('reviewer').value}));});
+$('compose').onclick=()=>task(async()=>{$('status').textContent='正在按已保存的人工选点生成草稿…';draw(await api('/api/compose',{id:record.id}));});
+$('approve').onclick=()=>task(async()=>{draw(await api('/api/approve',{id:record.id,reviewer:$('reviewer').value,student_review:$('finalText').value}));});
+$('history').onchange=()=>task(async()=>{const id=$('history').value;if(!id)return;const r=await fetch(boundUrl('/api/record/'+id));if(!r.ok)throw Error('记录读取失败');file=null;$('image').value='';draw(await r.json());$('preview').src=boundUrl('/api/record/'+id+'/image');$('preview').hidden=false;});
+$('refresh').onclick=()=>task(async()=>{});
+function download(text,type,name){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('download').onclick=()=>{if(record)download(JSON.stringify(record,null,2),'application/json',record.id+'-审核记录.json');};
+$('exportText').onclick=()=>{if(record?.status==='human_approved')download(record.final.student_review,'text/plain;charset=utf-8',record.id+'-人工确认点评.txt');};
+
+const contextQuery=new URLSearchParams(location.search);
+const boundWork=contextQuery.get('work'),boundStudent=contextQuery.get('student');
+let customUploaded=false;
+function binding(){return {work_id:boundWork,student_id:boundStudent};}
+function boundUrl(url){return url+(url.includes('?')?'&':'?')+'work='+encodeURIComponent(boundWork)+'&student='+encodeURIComponent(boundStudent);}
+const banner=el('div','','hint');
+banner.id='bound-context';document.querySelector('header').after(banner);
+const confirmLabel=el('label','');
+const imageConfirmed=el('input','');imageConfirmed.type='checkbox';imageConfirmed.style.width='auto';
+confirmLabel.append(imageConfirmed,document.createTextNode(' 我已确认上传图片属于上方学员的这幅作品'));
+confirmLabel.hidden=true;$('image').after(confirmLabel);
+const importButton=el('button','导入客户中心草稿看板');importButton.id='importApproved';
+const importNotice=el('p','仅导入当前作品的人工确认稿，导入后仍为待审，不自动发布。','note');
+document.querySelector('#finalEditor .buttons').append(importButton);
+document.querySelector('#finalEditor').append(importNotice);
+const oldButtons=buttons;
+buttons=function(){oldButtons();importButton.disabled=busy||selectionDirty||record?.status!=='human_approved';};
+const oldImageChange=$('image').onchange;
+$('image').onchange=()=>{customUploaded=true;imageConfirmed.checked=false;confirmLabel.hidden=false;oldImageChange();};
+const oldDraw=draw;
+draw=function(data){oldDraw(data);if(data.final?.reviewer)$('reviewer').value=data.final.reviewer;
+ $('approve').hidden=false;$('approve').textContent='保存 / 更新人工确认稿';buttons();};
+$('finalText').addEventListener('input',()=>{selectionDirty=true;importButton.disabled=true;importNotice.textContent='正文已修改，请先重新保存人工确认稿，再导入。';});
+$('diagnose').onclick=()=>task(async()=>{
+ if(customUploaded&&!imageConfirmed.checked)throw Error('请先确认上传图片属于当前作品。');
+ const input=file;clear();$('status').textContent='正在逐维度诊断，请稍候…';
+ draw(await api('/api/diagnose',{image:customUploaded?await encode(input):undefined,use_archive:!customUploaded,image_confirmed:imageConfirmed.checked}));
+});
+importButton.onclick=()=>{
+ if(record?.status!=='human_approved'||selectionDirty)return;
+ if(parent===window){importNotice.textContent='请从客户中心的当前作品页打开诊断面板，再导入。';return;}
+ parent.postMessage({type:'zhumeng-import-approved',id:record.id,...binding()},location.origin);
+ importNotice.textContent='已请求导入，请查看上方客户中心的保存结果。';
+};
+async function initializeBoundWork(){
+ try{
+  const response=await fetch(boundUrl('/api/context'));const c=await response.json();if(!response.ok)throw Error(c.error);
+  banner.textContent='当前学员：'+c.student_name+' ｜ 当前作品：'+c.title+'。'+c.image_note;
+  if(c.has_image){const r=await fetch(boundUrl('/api/context/image'));if(!r.ok)throw Error('档案图片加载失败');
+   file=new File([await r.blob()],'档案作品.jpg',{type:'image/jpeg'});previewURL=URL.createObjectURL(file);$('preview').src=previewURL;$('preview').hidden=false;
+   $('status').textContent='已载入当前档案作品，尚未调用豆包。';
+  }else{$('status').textContent='这幅作品尚无图片，请上传对应原图并确认归属。';customUploaded=true;confirmLabel.hidden=false;}
+  await history();buttons();
+ }catch(e){banner.textContent=e.message;$('diagnose').disabled=true;}
+}
+initializeBoundWork();
+new ResizeObserver(()=>{
+ if(parent!==window)parent.postMessage({type:'zhumeng-diagnosis-height',height:document.body.scrollHeight+24},location.origin);
+}).observe(document.body);
+
+</script></body></html>
