@@ -20,7 +20,7 @@ def main():
     import PIL
     for port in range(8776,8780):
         result=health(port)
-        if result and result.get('app')=='zhumeng-integrated' and result.get('version')=='2026.12.09-integrated-v1':
+        if result and result.get('app')=='zhumeng-integrated' and result.get('version')=='2026.12.09-crm-v3':
             webbrowser.open(f'http://127.0.0.1:{port}/crm');return
         with socket.socket() as s:
             if s.connect_ex(('127.0.0.1',port))==0:continue

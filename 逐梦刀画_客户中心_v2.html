@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WeW+G21LtEtATu3PrDcfR00/NvG66qwqg1ZmAmMLdYo='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l0IszFF461kxenS40WXpsVBg42fgwALbvdY14mVCspM='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="逐梦刀画客户中心 v2：由 19群-38期 Excel 归档数据驱动，提供学员画像、成长档案与个性化点评工作台。数据仅保存在本机。">
 <meta name="color-scheme" content="light">
@@ -33,6 +33,11 @@ select{border:1px solid var(--line);border-radius:9px;padding:9px 12px;backgroun
 @media(max-width:1080px){.app-shell{grid-template-columns:210px minmax(0,1fr)}.main-content{padding:20px 18px}.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.app-shell{display:block}.sidebar{position:static;height:auto;padding:16px 14px;border-right:0;border-bottom:1px solid var(--line)}.customer-list{max-height:220px}.grid2,.grid3{grid-template-columns:1fr}.main-content{padding:18px 14px}.topbar{padding:12px 14px}.profile-heading{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.crm-band{padding:20px 0;border-top:1px solid var(--line);margin-top:20px}.crm-band h2,.crm-band h3{margin-bottom:12px}.crm-band>.row{margin:12px 0}.crm-modal{position:fixed;inset:0;background:#30273566;z-index:70;display:grid;place-items:center;padding:16px}.crm-modal-body{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--white);padding:24px;border-radius:8px}.crm-modal-body h2{font-size:20px}.crm-field{display:flex;flex-direction:column;gap:5px;margin:12px 0;font-size:13px}.crm-field input,.crm-field textarea,.crm-band input{border:1px solid var(--line);padding:9px 11px;border-radius:5px;background:var(--white);color:var(--ink);min-width:0}.crm-field textarea{min-height:110px}.crm-upload-preview{display:block;max-width:100%;max-height:320px;object-fit:contain;margin:12px auto}.crm-task{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.work-img img,.work-img.tall img{object-fit:contain;background:#f0f3f1}.crm-band p,.crm-modal-body p{overflow-wrap:anywhere}.crm-modal-body .row{gap:10px}.crm-modal-body input[type=checkbox]{width:18px;height:18px;flex-shrink:0}.crm-band button,.crm-modal button{border-radius:6px}.crm-band [hidden],.crm-modal [hidden]{display:none!important}@media(max-width:760px){.crm-modal{padding:8px}.crm-modal-body{padding:16px}.crm-task .between{align-items:flex-start;flex-wrap:wrap}.crm-band>.row{flex-wrap:wrap}.crm-band input{max-width:100%}}
+.topbar{gap:12px;flex-wrap:wrap}.top-actions{min-width:0;flex-wrap:wrap}.top-actions .btn{flex-shrink:0;white-space:nowrap}.demo-note{overflow-wrap:anywhere}.breadcrumb{min-width:100px}.brandname,.brand-en{letter-spacing:0!important}@media(max-width:760px){.top-actions{width:100%}.top-actions .demo-note{flex:1;min-width:0}.top-actions .btn{min-width:90px}}
+.crm-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin:12px 0}.crm-filters input,.crm-filters select{width:100%}.crm-filters>.row{align-self:end;margin:12px 0}.crm-summary{font-size:13px;color:#43665b;padding:12px 0}.crm-workspace>.between{gap:12px;flex-wrap:wrap}.crm-table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);margin:14px 0}.crm-work-table,.crm-import-table{border-collapse:collapse;width:100%;font-size:13px;min-width:900px}.crm-work-table th,.crm-work-table td,.crm-import-table th,.crm-import-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere;max-width:260px}.crm-work-table th,.crm-import-table th{background:#eeeaf1;font-size:12px;white-space:nowrap}.crm-thumb{width:84px;height:70px;object-fit:contain;background:#f0f3f1;display:block}.crm-code{display:block;color:var(--muted);font-size:11px;word-break:break-all}.crm-pagination{gap:12px}.crm-task.overdue{border-left:3px solid #a66b36;padding-left:12px;background:#fff8ee}.crm-import-modal{width:min(1060px,100%)}.crm-import-preview{min-width:0}.crm-import-text{white-space:pre-wrap;max-height:200px}.crm-import-modal .crm-table-scroll{max-height:350px}.crm-import-modal>input{max-width:100%;margin:12px 0}.crm-import-modal .row{flex-wrap:wrap}@media(max-width:760px){.crm-filters{grid-template-columns:1fr 1fr}.crm-pagination{flex-wrap:wrap}.crm-work-table,.crm-import-table{font-size:12px;min-width:800px}}@media(max-width:420px){.crm-filters{grid-template-columns:1fr}.crm-workspace h1{font-size:24px}}
+.crm-filter-details>summary{cursor:pointer;color:var(--purple);font-size:13px;padding:8px 0}@media(max-width:760px){.crm-work-table{min-width:0;display:block}.crm-work-table thead{display:none}.crm-work-table tbody{display:block}.crm-work-table tr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 10px;padding:12px 8px;border-bottom:1px solid var(--line)}.crm-work-table td{display:block;max-width:none;padding:0;border:0;min-width:0}.crm-work-table td:first-child{grid-column:1;grid-row:1 / span 3}.crm-work-table td:nth-child(2),.crm-work-table td:nth-child(3),.crm-work-table td:nth-child(4){grid-column:2}.crm-work-table td:nth-child(5),.crm-work-table td:nth-child(6),.crm-work-table td:nth-child(7){grid-column:1 / -1}.crm-work-table td:nth-child(5):before{content:'收图：';color:var(--muted)}.crm-work-table td:nth-child(6):before{content:'服务老师：';color:var(--muted)}.crm-work-table td:nth-child(7){padding-top:6px}.crm-work-table .pill{white-space:normal}.crm-thumb{width:84px;height:80px}}
+
 </style>
 </head>
 <body>
@@ -147,7 +152,7 @@ const ZM = (() => {
 
   /* ---------- 3. 学员画像 + 进步轨迹 ---------- */
   function parseRecord(c) {
-    return c.source === 'diagnosis-confirmed'
+    return ['diagnosis-confirmed','enterprise-review'].includes(c.source)
       ? {praise:'', improve:c.text, praiseDims:[], improveDims:c.improveDims || []}
       : parseCritique(c.text);
   }
@@ -189,12 +194,12 @@ const ZM = (() => {
   }
   /* 画像：基本情况 + 提交节奏 + 维度统计 + 高频问题 + 已见改善 */
   function buildProfile(db, studentId, overlay, includeDrafts) {
-    const student = db.students.find(s => s.id === studentId);
+    const student = [...db.students,...(overlay?.students||[])].map(s=>({...s,...(overlay?.studentUpdates?.[s.id]||{}),id:s.id})).find(s => s.id === studentId);
     if (!student) return null;
     const works = worksOf(db, studentId, overlay, includeDrafts);
     const daily = db.daily.find(d => d.studentId === studentId);
     const notes = notesOf(db, studentId);
-    const crits = works.flatMap(w => w.critiques.map(c => ({
+    const crits = works.flatMap(w => w.critiques.filter(c=>!['ai-draft','diagnosis-confirmed','enterprise-review'].includes(c.source)||c.status==='已发送').map(c => ({
       work: w, crit: c, parsed: parseRecord(c), date: c.commentedAt || w.collectedAt
     })));
     const praiseCount = {}, improveCount = {}, improveWeight = {};
@@ -322,7 +327,7 @@ const ZM = (() => {
   /* ---------- 5. 运行时数据（localStorage overlay，两端共享） ---------- */
   const OVERLAY_KEY = 'zhumeng-db-runtime-v2';
   /* v2 结构：drafts（点评草稿）+ works（收图登记的新作品）。v1 自动迁移。 */
-  function freshOverlay() { return { version: 2, drafts: [], works: [] }; }
+  function freshOverlay() { return { version: 2, drafts: [], works: [], students: [], studentUpdates: {}, followups: [] }; }
   function loadOverlay() {
     try {
       const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(OVERLAY_KEY) : null;
@@ -365,7 +370,7 @@ const ZM = (() => {
     for (const d of drafts) {
       if (includeDrafts || d.status === '已发送') {
         base.push({ id: d.id, workId: d.workId, studentId: d.studentId,
-                    commentedAt: d.createdAt, status: d.status, source: d.source || 'ai-draft',
+                    commentedAt: d.commentedLocal || (d.source==='enterprise-review' ? '' : d.createdAt), status: d.status, source: d.source || 'ai-draft',
                     style: d.style, text: d.text, praiseDims: d.praiseDims, improveDims: d.improveDims });
       }
     }
@@ -435,16 +440,19 @@ function link(label, route, cls = '') { return el('a', { href: '#/' + route, cla
 function btn(label, fn, cls = 'btn', symbol) { return el('button', { type: 'button', class: cls, onclick: fn }, symbol ? icon(symbol) : null, label); }
 
 /* ---- 路由 ---- */
-function student(id) { return DB.students.find(s => s.id === id); }
+function student(id) { return CRM.students(DB,overlay).find(s => s.id === id); }
 function route() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   if (p[0] === 'review') return { view: 'review', studentId: student(p[1]) ? p[1] : defaultStudentId(), workId: p[2] || null };
   if (p[0] === 'drafts') return { view: 'drafts' };
+  if (p[0] === 'worklist') return {view:'worklist'};
+  if (p[0] === 'followups') return {view:'followups'};
+  if (p[0] === 'data') return {view:'data'};
   const sid = student(p[1]) ? p[1] : defaultStudentId();
   const tab = ['overview', 'history', 'works'].includes(p[2]) ? p[2] : 'overview';
   return { view: 'student', studentId: sid, tab };
 }
-function defaultStudentId() { return DB.students[0].id; }
+function defaultStudentId() { return CRM.students(DB,overlay)[0].id; }
 function workTitle(w) { return ZM.workTitle(w); }
 function workDate(w) { return ZM.workDate(w); }
 function workImage(w, tall) {
@@ -453,12 +461,12 @@ function workImage(w, tall) {
 }
 function dateShort(t) { return (t || '').slice(5, 16); }
 function critiqueCard(crit, fullId) {
-  const isDraft = ['ai-draft','diagnosis-confirmed'].includes(crit.source);
+  const isDraft = ['ai-draft','diagnosis-confirmed','enterprise-review'].includes(crit.source);
   const parsed = ZM.parseRecord(crit);
   const dims = [...new Set([...parsed.praiseDims.filter(d => !parsed.improveDims.includes(d)).map(d => d + ' ✓'), ...parsed.improveDims.map(d => d + ' ↑')])];
   return el('article', { class: 'critique-card' + (isDraft ? ' draft' : '') },
     el('div', { class: 'row between', style: 'margin-bottom:7px' },
-      el('span', { class: 'src-badge' + (isDraft ? ' draft' : '') }, isDraft ? '工作台草稿（' + crit.status + '）' : '老师原始点评'),
+      el('span', { class: 'src-badge' + (isDraft ? ' draft' : '') }, isDraft ? (crit.source==='enterprise-review'?'企业录入点评':'工作台点评')+'（'+crit.status+'）' : '老师原始点评'),
       el('small', {}, dateShort(crit.commentedAt))),
     el('p', { class: 'crit-body' }, crit.text),
     dims.length ? el('div', { class: 'row wrap', style: 'margin-top:9px' }, ...dims.map(d => pill(d, d.endsWith('✓') ? 'green' : 'rose'))) : null,
@@ -468,7 +476,7 @@ function studentOfCrit(crit) { const w = ZM.allWorks(DB, overlay).find(x => x.id
 
 /* ---- 侧栏 ---- */
 function listStudents(selected) {
-  const visible = DB.students.filter(st => (st.name + st.wechat).includes(searchText.trim()));
+  const visible = CRM.students(DB,overlay).filter(st => (st.name + st.wechat).includes(searchText.trim()));
   return visible.length ? visible.map(st => {
     const prof = ZM.buildProfile(DB, st.id, overlay, true);
     const pending = overlay.drafts.filter(d => d.studentId === st.id && d.status === '待审').length;
@@ -483,50 +491,19 @@ function sidebar(r) {
   return el('aside', { class: 'sidebar' },
     el('div', { class: 'brand' }, el('div', { class: 'brandmark' }, icon('leaf')), el('div', {}, el('div', { class: 'brandname' }, '逐梦'), el('div', { class: 'brand-en' }, 'CUSTOMER CENTER V2'))),
     el('nav', { class: 'side-nav', 'aria-label': '主导航' },
+      link([icon('image'),'作品与点评总表'],'worklist',r.view==='worklist'?'active':''),
       link([icon('people'), '学员档案'], 'student/' + (r.studentId || defaultStudentId()), r.view === 'student' ? 'active' : ''),
-      link([icon('spark'), '点评工作台'], 'review', r.view === 'review' ? 'active' : ''),
+      link([icon('spark'), '点评工作台'], 'review/' + (r.studentId || defaultStudentId()), r.view === 'review' ? 'active' : ''),
       link([icon('tasks'), '草稿看板', el('span', { class: 'badge-count' }, String(overlay.drafts.filter(d => d.status === '待审').length || ''))], 'drafts', r.view === 'drafts' ? 'active' : '')),
-    el('div', { class: 'side-title' }, el('span', { class: 'kicker' }, '学员（19群 · 38期）'), el('span', { class: 'small' }, DB.students.length + ' 位')),
+    el('div',{class:'row wrap'},link([icon('tasks'),'跟进待办'],'followups','textbtn'),link([icon('book'),'备份恢复'],'data','textbtn'),btn('新增学员',()=>crmStudentDialog(null),'btn secondary small','people')),
+    el('div', { class: 'side-title' }, el('span', { class: 'kicker' }, '学员（19群 · 38期）'), el('span', { class: 'small' }, CRM.students(DB,overlay).length + ' 位')),
     el('div', { class: 'search' }, icon('search'), el('input', { type: 'search', placeholder: '搜索姓名 / 微信昵称', value: searchText, maxlength: 40, 'aria-label': '搜索学员', oninput: e => { searchText = e.target.value; document.getElementById('customer-list').replaceChildren(...listStudents(r.studentId)); } })),
     el('div', { id: 'customer-list', class: 'customer-list' }, ...listStudents(r.studentId)),
     el('div', { class: 'side-note' }, '围绕同一个人接续服务：基本情况、作品、点评串在一份档案里。'));
 }
 
 /* ---- 收图登记：保存作品 → 自动进入档案与工作台 ---- */
-function intakeModal(st) {
-  const now = new Date();
-  const pad = n => String(n).padStart(2, '0');
-  const defaultTask = `${pad(now.getMonth() + 1)}-${pad(now.getDate())} 收图`;
-  const prof = ZM.buildProfile(DB, st.id, overlay, true);
-  const taskIn = el('input', { type: 'text', value: defaultTask, maxlength: 24, 'aria-label': '任务名称',
-    style: 'width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--white);font-size:13px' });
-  const partIn = el('input', { type: 'number', min: 1, max: 9, value: 1, 'aria-label': '份数',
-    style: 'width:90px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--white);font-size:13px' });
-  const pageIn = el('input', { type: 'number', min: 1, max: 4, value: 1, 'aria-label': '页数',
-    style: 'width:90px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--white);font-size:13px' });
-  const back = el('div', { role: 'dialog', 'aria-label': '登记收图',
-    style: 'position:fixed;inset:0;background:#38204666;z-index:40;display:grid;place-items:center;padding:16px' },
-    el('div', { class: 'card', style: 'width:min(520px,94vw);max-height:90vh;overflow:auto' },
-      el('h3', {}, '登记收图 · ' + st.name),
-      el('p', { class: 'hint', style: 'margin:8px 0 14px' }, '先登记作品信息，进入工作台后可在诊断面板上传对应作品原图并确认归属。'),
-      el('p', { class: 'small', style: 'margin-bottom:4px' }, '任务名称（用于作品标题）'),
-      taskIn,
-      el('div', { class: 'row', style: 'margin-top:12px;gap:14px' },
-        el('span', { class: 'small' }, '份'), partIn, el('span', { class: 'small' }, '页'), pageIn,
-        el('span', { class: 'small muted' }, '该学员现有 ' + prof.submissions + ' 幅作品')),
-      el('div', { class: 'row', style: 'margin-top:18px;gap:10px;justify-content:flex-end' },
-        btn('取消', () => back.remove(), 'btn secondary small'),
-        btn('保存并进入工作台', () => {
-          const task = taskIn.value.trim();
-          if (!task) return toast('请填写任务名称。');
-          const id = ZM.addWork(overlay, { studentId: st.id, task,
-            part: Math.max(1, parseInt(partIn.value, 10) || 1), page: Math.max(1, parseInt(pageIn.value, 10) || 1) });
-          persist(); back.remove();
-          toast('作品已登记归档，可直接调取历史并生成点评。');
-          go('review/' + st.id + '/' + id);
-        }, 'btn small', 'check'))));
-  document.body.append(back);
-}
+function intakeModal(st) { crmIntake(st); }
 
 /* ---- 学员档案页 ---- */
 function statTile(n, label) { return el('div', { class: 'stat' }, el('strong', {}, String(n)), el('span', {}, label)); }
@@ -546,9 +523,11 @@ function studentPage(r) {
       el('div', { class: 'summaryline' }, pill(st.group + ' · ' + st.cohort), pill('微信：' + st.wechat, 'gray'), pill('电话：' + ZM.maskPhone(st.phone), 'gray'),
         prof.lastActivity ? pill('最近归档 ' + prof.lastActivity, 'amber') : pill('暂无作品', 'gray'))),
     el('div', { class: 'row wrap' },
+      btn('编辑档案',()=>crmStudentDialog(st),'btn secondary','people'),
+      btn('新增跟进',()=>crmFollowup(st),'btn secondary','tasks'),
       btn('登记收图', () => intakeModal(st), 'btn soft', 'image'),
       btn('点评工作台', () => go('review/' + st.id), 'btn', 'spark'),
-      btn('预览学员端', () => window.open('逐梦刀画_学员端_v2.html#/home', '_blank'), 'btn secondary', 'people')));
+      btn('预览学员端', () => window.open((INTEGRATION_LOCAL?'/student':'逐梦刀画_学员端_v2.html')+'#/home', '_blank'), 'btn secondary', 'people')));
   const tabs = el('nav', { class: 'tabs', 'aria-label': '档案视图' },
     link('画像概览', 'student/' + st.id + '/overview', r.tab === 'overview' ? 'active' : ''),
     link('成长历程', 'student/' + st.id + '/history', r.tab === 'history' ? 'active' : ''),
@@ -577,7 +556,7 @@ function studentPage(r) {
     const items = [];
     for (const w of prof.works) {
       items.push({ sk: w.sortKey || 0, dateText: workDate(w), title: '归档 ' + workTitle(w), body: '课程作业归档', grow: false, w });
-      for (const c of w.critiques) items.push({ sk: (w.sortKey || 0) + 0.5, dateText: dateShort(c.commentedAt) || workDate(w), title: (['ai-draft','diagnosis-confirmed'].includes(c.source) ? '工作台点评（' + c.status + '）' : '老师点评'), crit: c, w, grow: true });
+      for (const c of w.critiques) items.push({ sk: (w.sortKey || 0) + 0.5, dateText: dateShort(c.commentedAt) || workDate(w), title: (['ai-draft','diagnosis-confirmed','enterprise-review'].includes(c.source) ? '工作台点评（' + c.status + '）' : '老师点评'), crit: c, w, grow: true });
     }
     items.sort((a, b) => a.sk - b.sk);
     body = prof.works.length ? el('section', { class: 'card' }, el('h3', { style: 'margin-bottom:14px' }, '同一个人的连续历程'),
@@ -588,14 +567,14 @@ function studentPage(r) {
       el('section', { class: 'card empty' }, el('h3', {}, '还没有作品记录'), el('p', { class: 'hint' }, '学员交作品后，这里会串起提交与点评的完整历程。'));
   } else {
     body = prof.works.length ? el('div', {}, ...prof.works.map(w => el('section', { class: 'card', style: 'margin-bottom:16px' },
-      el('div', { class: 'row between' }, el('h3', {}, workTitle(w)), el('div', { class: 'row wrap' }, pill(workDate(w), 'gray'), w.critique ? pill('已点评', 'green') : pill('待点评', 'amber'))),
+      el('div', { class: 'row between' }, el('h3', {}, workTitle(w)), el('div', { class: 'row wrap' }, pill(workDate(w), 'gray'), pill(CRM.workState(w),CRM.workState(w)==='已发布点评'?'green':'amber'))),
       el('div', { class: 'grid2', style: 'margin-top:14px;align-items:start' },
         workImage(w, true),
         el('div', {}, w.critiques.length ? w.critiques.map(c => critiqueCard(c)) : el('p', { class: 'hint' }, '还没有点评。可到点评工作台，结合这位学员的画像与轨迹生成草稿。'),
           btn('结合画像生成点评', () => go('review/' + st.id + '/' + w.id), 'btn soft small', 'spark')))))) :
       el('section', { class: 'card empty' }, el('h3', {}, '还没有作品记录'), el('p', { class: 'hint' }, '「' + st.name + '」本月还没有收图记录。交作品后自动进入档案。'));
   }
-  return el('div', {}, head, tabs, body);
+  return el('div', {}, head, tabs, body,crmTasks(st.id));
 }
 
 /* ---- 点评工作台 ---- */
@@ -604,17 +583,17 @@ function reviewPage(r) {
   const prof = ZM.buildProfile(DB, st.id, overlay, true);
   const works = prof.works;
   const work = r.workId ? works.find(w => w.id === r.workId) : (works[works.length - 1] || null);
-  const draft = work ? overlay.drafts.find(d => d.workId === work.id && d.source !== 'diagnosis-confirmed') : null;
+  const draft = work ? overlay.drafts.find(d => d.workId === work.id && !['diagnosis-confirmed','enterprise-review'].includes(d.source)) : null;
 
   const bar = el('div', { class: 'row wrap', style: 'margin-bottom:16px' },
     el('select', { 'aria-label': '选择学员', onchange: e => go('review/' + e.target.value) },
-      ...DB.students.map(x => el('option', { value: x.id, selected: x.id === st.id }, x.name))),
+      ...CRM.students(DB,overlay).map(x => el('option', { value: x.id, selected: x.id === st.id }, x.name))),
     works.length ? el('select', { 'aria-label': '选择作品', onchange: e => go('review/' + st.id + '/' + e.target.value) },
       ...works.map(w => el('option', { value: w.id, selected: work && w.id === work.id }, workTitle(w) + '（' + workDate(w) + '）'))) : null);
 
   if (!work) {
     return el('div', {}, el('div', { class: 'page-head' }, el('h1', {}, '点评工作台'), el('p', {}, '结合学员画像与进步轨迹，生成可编辑的点评草稿。')), bar,
-      el('section', { class: 'card empty' }, el('h3', {}, st.name + ' 暂无可点评的作品'), el('p', { class: 'hint' }, '等学习群有收图归档后，这里会自动出现作品。'), btn('看看有作品的学员', () => { const s2 = DB.students.find(x => DB.works.some(w => w.studentId === x.id)); go('review/' + s2.id); }, 'btn soft')));
+      el('section', { class: 'card empty' }, el('h3', {}, st.name + ' 暂无可点评的作品'), el('p', { class: 'hint' }, '等学习群有收图归档后，这里会自动出现作品。'), btn('看看有作品的学员', () => { const s2 = CRM.students(DB,overlay).find(x => DB.works.some(w => w.studentId === x.id)); go('review/' + s2.id); }, 'btn soft')));
   }
 
   /* 画像上下文（点评的"依据"面板）+ 上次点评轨迹（调取历史） */
@@ -771,13 +750,13 @@ function reviewPage(r) {
   }
 
   return el('div', {},
-    el('div', { class: 'page-head' }, el('h1', {}, '点评工作台'), el('p', {}, '当前画面八维诊断 → 人工选点 → 生成确认稿 → 草稿看板审核 → 本机学员端可见。')),
-    bar,
+    el('div', { class: 'page-head' }, el('h1', {}, '点评工作台'), el('p', {}, '作品归档 → 企业点评录入 → 老师审核 → 学员查看与后续跟进。')),
+    bar,crmReviewPanel(st,work),
     el('div', { class: 'grid2', style: 'align-items:start' },
       el('div', {}, workImage(work, true),
         el('div', { class: 'card', style: 'margin-top:14px' }, el('h3', {}, workTitle(work)),
-          el('div', { class: 'row wrap', style: 'margin-top:8px' }, pill(workDate(work), 'gray'), pill(work.course ? '课程 ' + work.course : '份' + work.part, 'gray'), work.critique ? pill('已有老师点评', 'green') : pill('待点评', 'amber')))),
-      el('div', {}, context, existing, el('details',{style:'margin-top:16px'},el('summary',{},'原有规则话术示例（不识图，需逐项核对）'),editor))), diagnosisPanel(st,work));
+          el('div', { class: 'row wrap', style: 'margin-top:8px' }, pill(workDate(work), 'gray'), pill(work.course ? '课程 ' + work.course : '份' + work.part, 'gray'), pill(CRM.workState(work),CRM.workState(work)==='已发布点评'?'green':'amber')))),
+      el('div', {}, context, existing, el('details',{style:'margin-top:16px'},el('summary',{},'原有规则话术示例（不识图，需逐项核对）'),editor))), el('details',{style:'margin-top:20px'},el('summary',{},'可选：豆包诊断实验'),diagnosisPanel(st,work)));
 }
 
 /* ---- 草稿看板 ---- */
@@ -795,12 +774,12 @@ function draftsPage() {
           el('div', { class: 'row wrap' },
             d.status !== '已发送' ? btn('审核发布到本机学员端', () => publishIntegratedDraft(d), 'btn small', 'check') : null,
             d.status === '待审' ? btn('改后发', () => { d.status = '改后发'; persist(); render(); }, 'btn secondary small') : null,
-            d.status !== '已发送' ? link(d.source==='diagnosis-confirmed'?'回诊断面板修改并重新确认':'回工作台编辑', 'review/' + d.studentId + '/' + d.workId, 'textbtn') : null,
-            btn('删除', () => { if (confirm('删除这条草稿？')) { overlay.drafts = overlay.drafts.filter(x => x.id !== d.id); persist(); render(); } }, 'btn danger small'))));
+            d.source==='enterprise-review'?btn('编辑企业点评',()=>crmReview(st,w,d),'btn secondary small','book'):d.status !== '已发送' ? link(d.source==='diagnosis-confirmed'?'回诊断面板修改并重新确认':'回工作台编辑', 'review/' + d.studentId + '/' + d.workId, 'textbtn') : null,
+            btn('删除', () => { if (confirm('删除这条草稿？')) { try{CRM.transaction(o=>{o.drafts=o.drafts.filter(x=>x.id!==d.id);});render();}catch(e){toast(e.message);} } }, 'btn danger small'))));
       const critCard = el('div', { class: 'critique-card draft' }, el('p', { class: 'crit-body' }, d.text));
       critCard.append(
         el('div', { class: 'row wrap', style: 'margin-top:8px' },
-          pill('风格：' + (d.style || '—'), 'gray'),
+          pill('来源：' + (d.sourceName || d.style || '—'), 'gray'),
           d.progressMode === 'improved' ? pill('轨迹：上次问题已改善 · 含依据', 'green') :
           d.progressMode === 'ongoing' ? pill('轨迹：上次问题仍需注意', 'amber') : pill('轨迹：未关联上次', 'gray'),
           el('small', {}, '保存于 ' + (d.createdAt || ''))));
@@ -811,9 +790,9 @@ function draftsPage() {
       return card;
     })) :
     el('section', { class: 'card empty' }, el('h3', {}, '还没有草稿'), el('p', { class: 'hint' }, '到点评工作台为某幅作品生成草稿，保存后出现在这里。'), btn('去点评工作台', () => go('review'), 'btn soft', 'spark')),
-    el('section', { class: 'card', style: 'margin-top:8px' }, el('h3', {}, '演示数据'),
+    el('section', { class: 'card', style: 'margin-top:8px' }, el('h3', {}, '数据管理'),
       el('div', { class: 'row wrap', style: 'margin-top:10px' },
-        btn('重置演示草稿', () => { if (confirm('清空所有工作台草稿，恢复初始数据？')) { overlay = ZM.freshOverlay(); persist(); render(); toast('已重置。'); } }, 'btn secondary', 'reset'),
+        btn('导出备份',()=>CRM.exportData(),'btn secondary','book'),
         el('small', {}, '草稿保存在本机浏览器 localStorage（key: ' + ZM.OVERLAY_KEY + '）。学员端与客户中心同源打开时自动共享。'))));
 }
 
@@ -823,13 +802,16 @@ function render() {
   let content;
   if (r.view === 'review') content = reviewPage(r);
   else if (r.view === 'drafts') content = draftsPage();
+  else if(r.view==='worklist')content=crmWorksPage();
+  else if(r.view==='followups')content=crmTasks();
+  else if(r.view==='data')content=crmDataPage();
   else content = studentPage(r);
   app.replaceChildren(el('div', { class: 'app-shell' },
     sidebar(r),
     el('div', { class: 'workspace' },
       el('header', { class: 'topbar' },
-        el('div', { class: 'breadcrumb' }, '逐梦刀画 / ' + (r.view === 'review' ? '点评工作台' : r.view === 'drafts' ? '草稿看板' : '学员档案')),
-        el('div', { class: 'top-actions' }, el('span', { class: 'demo-note' }, '数据源：' + DB.meta.source + ' · ' + DB.meta.month), btn('重置', () => { if (confirm('清空所有工作台草稿？')) { overlay = ZM.freshOverlay(); persist(); go('student/' + defaultStudentId()); render(); } }, 'btn secondary small', 'reset'))),
+        el('div', { class: 'breadcrumb' }, '逐梦刀画 / ' + (r.view === 'review' ? '点评工作台' : r.view === 'drafts' ? '草稿看板' : r.view==='worklist'?'作品与点评总表':r.view==='followups'?'跟进待办':r.view==='data'?'备份恢复':'学员档案')),
+        el('div', { class: 'top-actions' }, el('span', { class: 'demo-note' }, '数据源：' + DB.meta.source + ' · ' + DB.meta.month), btn('导出备份',()=>CRM.exportData(),'btn secondary small','book'))),
       storageWarning ? el('div', { class: 'storage-warning', role: 'status' }, storageWarning) : null,
       el('main', { class: 'main-content fade-in' }, content,
         el('footer', { class: 'footer-note' }, el('span', {}, '档案保存在本机 · 生成诊断及点评时联网调用豆包 · 电话脱敏展示'),
@@ -875,6 +857,7 @@ async function publishIntegratedDraft(d) {
   try {
     const verified=JSON.stringify(integrationPayload(d));
     if(d.source==='diagnosis-confirmed') await integrationApi('/api/validate-publish',integrationPayload(d));
+    if(!ZM.allWorks(DB,overlay).some(w=>w.id===d.workId&&w.studentId===d.studentId))throw Error('点评作品与学员归属不一致');
     if(!confirm('确认审核这条点评，并展示到本机学员端？这不会发送飞书或微信消息。'))return;
     // A focus/storage event may have replaced overlay while validation was pending.
     const current=overlay.drafts.find(row=>row.id===d.id);
@@ -899,6 +882,7 @@ function diagnosisPanel(st,work) {
       frame.hidden=false;status.textContent='已绑定这位学员和这幅作品。生成诊断或点评会调用豆包并按量计费。';
     }catch(e){status.textContent=e.message;open.disabled=false;}
   },'btn small');
+  if(!(DB.students||[]).some(s=>s.id===st.id)){open.disabled=true;status.textContent='新增学员请先使用企业点评归档；可选诊断实验仅支持原档案中的学员。';}
   if(!INTEGRATION_LOCAL){open.disabled=true;status.textContent='当前是离线展示页。请先双击交付包中的“启动接入版.cmd”，再从本机地址使用豆包。';}
   panel.append(open,status,frame);
   const listener=async event=>{
@@ -943,7 +927,223 @@ async function integrationRefresh() {
 window.addEventListener('storage',e=>{if(e.key===ZM.OVERLAY_KEY)integrationRefresh();});
 window.addEventListener('focus',()=>integrationRefresh());
 
-if (!location.hash) history.replaceState(null, '', '#/student/' + defaultStudentId());
+const CRM = (()=>{
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const uid=prefix=>prefix+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+ const stamp=()=>new Date().toISOString();
+ function normalized(o){return {...o,students:o.students||[],followups:o.followups||[],studentUpdates:o.studentUpdates||{}};}
+ function students(db,o){const updates=o.studentUpdates||{};return [...db.students,...(o.students||[])].map(s=>({...s,...updates[s.id],id:s.id}));}
+ function transaction(fn){const previous=overlay;const next=normalized(clone(overlay));fn(next);if(!ZM.saveOverlay(next))throw Error('保存失败，可能是浏览器空间不足。原记录未更改，请先导出备份。');overlay=next;return next;}
+ function checkedBackup(input,db){
+  if(!input||input.app!=='zhumeng-crm-backup'||input.version!==1)throw Error('不是有效的客户中心备份');
+  const o=normalized(input.overlay||{});
+  if(o.version!==2||!['drafts','works','students','followups'].every(k=>Array.isArray(o[k])))throw Error('备份结构不完整');
+  const baseIds=new Set(db.students.map(s=>s.id)),studentIds=new Set(baseIds),workIds=new Set(db.works.map(w=>w.id));
+  const text=(v,max)=>typeof v==='string'&&v.length<=max;
+  for(const s of o.students){if(!text(s.id,100)||!s.id.startsWith('s-')||studentIds.has(s.id)||!text(s.name,80)||!s.name.trim())throw Error('学员记录重复或无效');studentIds.add(s.id);}
+  for(const [id,u] of Object.entries(o.studentUpdates)){if(!studentIds.has(id)||!u||typeof u!=='object'||Array.isArray(u)||Object.keys(u).some(k=>!['name','wechat','alias','group','cohort','stage','owner','serviceStatus','memo','updatedAt'].includes(k))||Object.values(u).some(v=>!text(v,1500)))throw Error('学员修改记录无效');}
+  for(const w of o.works){if(!text(w.id,100)||!w.id.startsWith('w-')||workIds.has(w.id)||!studentIds.has(w.studentId)||!text(w.title,300))throw Error('作品编号或归属无效');
+   if(w.image!=null&&(!text(w.image,1600000)||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(w.image)))throw Error('作品图片无效');workIds.add(w.id);}
+  const works=[...db.works,...o.works],draftIds=new Set();
+  for(const d of o.drafts){const w=works.find(w=>w.id===d.workId);if(!text(d.id,100)||draftIds.has(d.id)||!w||w.studentId!==d.studentId||!text(d.text,10000)||!['待审','改后发','已发送','需重新审核'].includes(d.status)||!Array.isArray(d.praiseDims)||!Array.isArray(d.improveDims))throw Error('点评记录或作品关联无效');draftIds.add(d.id);}
+  const follows=new Set();
+  for(const f of o.followups){if(!text(f.id,100)||follows.has(f.id)||!studentIds.has(f.studentId)||!text(f.content,3000)||!text(f.action,1000)||!text(f.owner,80)||!['待联系','待收图','待点评','待复练反馈','已完成'].includes(f.status)||!/^\d{4}-\d{2}-\d{2}$/.test(f.due))throw Error('跟进记录无效');follows.add(f.id);}
+  return clone(o);
+ }
+ function exportData(){const backup={app:'zhumeng-crm-backup',version:1,exportedAt:stamp(),baseline:'f0a58b7d12dc0e07b3e997f3bb6fbd9f4435ab35',overlay:normalized(clone(overlay))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='逐梦客户中心备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return backup;}
+ function workState(w){const managed=c=>['ai-draft','diagnosis-confirmed','enterprise-review'].includes(c.source);if(w.critiques?.some(c=>managed(c)&&c.status!=='已发送'))return '草稿待审';return w.critiques?.some(c=>!managed(c)||c.status==='已发送')?'已发布点评':'待点评';}
+ function localDay(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+ function dueState(f){return f.status==='已完成'?'已完成':f.due<localDay()?'逾期':f.due===localDay()?'今天':'未来';}
+ function receivedDay(w){return /^\d{4}-\d{2}-\d{2}/.test(w.receivedLocal||'')?w.receivedLocal.slice(0,10):'';}
+ function validReviewDate(text){
+  if(!text)return true;
+  if(!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?$/.test(text))return false;
+  const parsed=new Date(text.slice(0,10)+'T00:00:00Z');
+  if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==text.slice(0,10))return false;
+  const time=text.slice(11).split(':').map(Number);return !time.length||!text.slice(11)||(time[0]<24&&time[1]<60&&(time.length<3||time[2]<60));
+ }
+ function importRows(rows,db,o){
+  const works=ZM.allWorks(db,o),people=students(db,o),seen=new Set();
+  return rows.map((row,index)=>{
+   const get=k=>typeof row[k]==='string'?row[k].trim():'';
+   const sid=get('学员编号'),wid=get('作品编号'),text=get('点评正文'),source=get('点评来源'),date=get('原点评时间'),reviewer=get('核对人');
+   const st=people.find(s=>s.id===sid),work=works.find(w=>w.id===wid);let problem='';
+   if(!st)problem='学员编号不存在';else if(!work)problem='作品编号不存在';else if(work.studentId!==sid)problem='作品不属于该学员';
+   else if(!text||text.length>10000)problem='点评正文为空或超过10000字';else if(!source||source.length>100)problem='请填写100字以内的来源';else if(!reviewer||reviewer.length>80)problem='请填写80字以内的核对人';
+   else if(!validReviewDate(date))problem='原点评时间请用有效的YYYY-MM-DD或YYYY-MM-DD HH:mm';
+   const key=JSON.stringify([wid,text]);
+   if(!problem&&(seen.has(key)||o.drafts.some(d=>d.workId===wid&&d.text.trim()===text)||db.critiques.some(d=>d.workId===wid&&d.text.trim()===text)))problem='重复点评，已跳过';
+   if(!problem)seen.add(key);
+   return {row:index+2,studentId:sid,workId:wid,text,sourceName:source,commentedLocal:date.replace(' ','T'),reviewer,
+    studentName:st?.name||sid,workTitle:work?.title||work?.task||wid,problem,valid:!problem};
+  });
+ }
+ return {clone,uid,stamp,normalized,students,transaction,checkedBackup,exportData,workState,localDay,dueState,receivedDay,importRows};
+})();
+
+function crmField(label,type='text',value='',options={}){
+ const input=el(type==='textarea'?'textarea':'input',{'aria-label':label,type:type==='textarea'?null:type,maxlength:options.max||300,value,...options});
+ if(type==='textarea')input.value=value;
+ const wrap=el('label',{class:'crm-field'},el('span',{},label),input);return {input,wrap};
+}
+function crmModal(title){const box=el('div',{class:'crm-modal',role:'dialog','aria-label':title});const body=el('div',{class:'crm-modal-body'},el('h2',{},title));const error=el('p',{class:'bad',role:'alert'});
+ box.append(body);document.body.append(box);body.append(error);return {box,body,error,close:()=>box.remove()};}
+function crmRun(modal,fn){try{fn();}catch(e){modal.error.textContent=e.message;}}
+function crmStudentDialog(existing){
+ const m=crmModal(existing?'编辑学员档案':'新增学员');
+ const fields=[['姓名','name'],['微信昵称','wechat'],['班级','group'],['期数','cohort'],['学习阶段','stage'],['服务老师','owner'],['服务状态','serviceStatus'],['服务备注','memo']].map(([label,key])=>({key,...crmField(label,key==='memo'?'textarea':'text',existing?.[key]||'',{max:key==='memo'?1500:80})}));
+ m.body.append(...fields.map(f=>f.wrap),el('div',{class:'row wrap'},btn('取消',m.close,'btn secondary'),btn('保存档案',()=>crmRun(m,()=>{
+  const values=Object.fromEntries(fields.map(f=>[f.key,f.input.value.trim()]));if(!values.name)throw Error('请填写姓名');
+  if(CRM.students(DB,overlay).some(s=>s.id!==existing?.id&&s.name===values.name))throw Error('存在同名学员，请核对后用可区分的登记姓名。');
+  let id=existing?.id||CRM.uid('s');CRM.transaction(o=>{if(existing)o.studentUpdates[id]={...o.studentUpdates[id],...values,alias:values.wechat,updatedAt:CRM.stamp()};else o.students.push({id,...values,alias:values.wechat,phone:'',notes:[]});});
+  m.close();go('student/'+id);render();toast('学员档案已保存。');
+ }))));
+}
+async function crmEncodeImage(file){
+ if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024)throw Error('请选择10MB以内的JPG、PNG或WebP图片');
+ const image=await createImageBitmap(file);try{if(image.width*image.height>24000000)throw Error('图片像素过大');const scale=Math.min(1,1200/Math.max(image.width,image.height));const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);return canvas.toDataURL('image/jpeg',.78);}finally{image.close();}
+}
+function crmIntake(st,existing){
+ const m=crmModal(existing?'补充作品图片':'登记收图');const task=crmField('课程或任务','text',existing?.task||'');const received=crmField('实际收图时间','datetime-local',existing?.receivedLocal||'');
+ const file=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp','aria-label':'作品图片'});const preview=el('img',{class:'crm-upload-preview',alt:'待归档作品预览',hidden:true});let encoded=existing?.image||null;let preparing=false;
+ if(encoded){preview.src=encoded;preview.hidden=false;}
+ file.onchange=async()=>{preparing=true;save.disabled=true;try{encoded=await crmEncodeImage(file.files[0]);preview.src=encoded;preview.hidden=false;m.error.textContent='';}catch(e){encoded=null;preview.hidden=true;m.error.textContent=e.message;}finally{preparing=false;save.disabled=false;}};
+ const ownership=el('input',{type:'checkbox','aria-label':'确认作品归属'});
+ const save=btn('保存作品',()=>crmRun(m,()=>{
+  if(preparing)throw Error('图片正在处理');if(!encoded)throw Error('请先选择作品图片');if(!task.input.value.trim())throw Error('请填写课程或任务');if(!ownership.checked)throw Error('请确认作品归属');
+  let id=existing?.id;CRM.transaction(o=>{const values={image:encoded,task:task.input.value.trim(),title:'《'+task.input.value.trim()+'》',receivedLocal:received.input.value,studentName:st.name,dateText:received.input.value?received.input.value.replace('T',' '):'收图时间未记录'};
+   if(existing){const w=o.works.find(w=>w.id===existing.id);if(!w)throw Error('历史档案图不覆盖，请登记新作品');Object.assign(w,values);}
+   else {id=CRM.uid('w');o.works.push({id,studentId:st.id,source:'crm-intake',...values,collectedAt:CRM.stamp(),dateText:received.input.value?received.input.value.replace('T',' '):'收图时间未记录',sortKey:1e8+Date.now(),page:1,part:1});}
+  });m.close();go('student/'+st.id+'/works');render();toast('图片与作品信息已归档，尚未录入点评。');
+ }));
+ m.body.append(el('p',{},'学员：'+st.name),task.wrap,received.wrap,file,preview,el('label',{class:'row'},ownership,el('span',{},'我已核对作品属于 '+st.name)),el('div',{class:'row wrap'},btn('取消',m.close,'btn secondary'),save));
+}
+function crmReview(st,work,existing){
+ const m=crmModal(existing?'编辑企业点评':'录入企业已有点评');const text=crmField('企业点评正文','textarea',existing?.text||'',{max:10000});
+ const source=crmField('点评来源','text',existing?.sourceName||'企业点评系统',{max:100});const date=crmField('原点评时间','datetime-local',existing?.commentedLocal||'');const reviewer=crmField('录入或核对人','text',existing?.reviewer||'',{max:80});
+ m.body.append(el('p',{},st.name+' ｜ '+workTitle(work)),text.wrap,source.wrap,date.wrap,reviewer.wrap,el('div',{class:'row wrap'},btn('取消',m.close,'btn secondary'),btn('保存为待审点评',()=>crmRun(m,()=>{
+  const value=text.input.value.trim();if(!value||!source.input.value.trim()||!reviewer.input.value.trim())throw Error('请填写正文、来源和核对人');
+  if(overlay.drafts.some(d=>d.id!==existing?.id&&d.workId===work.id&&d.text.trim()===value))throw Error('这幅作品已录入相同点评，请检查重复记录');
+  CRM.transaction(o=>{const values={text:value,sourceName:source.input.value.trim(),reviewer:reviewer.input.value.trim(),commentedLocal:date.input.value,source:'enterprise-review',style:'企业原点评',status:'待审',updatedAt:CRM.stamp()};
+   if(existing){const d=o.drafts.find(d=>d.id===existing.id);if(!d)throw Error('点评不存在');d.revisions=[...(d.revisions||[]),{text:d.text,status:d.status,time:CRM.stamp()}];Object.assign(d,values);}
+   else o.drafts.unshift({id:CRM.uid('enterprise'),studentId:st.id,workId:work.id,createdAt:CRM.stamp(),originalText:value,praiseDims:[],improveDims:[],progressMode:'none',...values});
+  });m.close();go('drafts');render();toast('企业点评已存为待审，不要求固定句式或表情。');
+ }))));
+}
+function crmReviewPanel(st,work){return el('section',{class:'crm-band'},el('h3',{},'企业点评归档'),el('div',{class:'row wrap'},btn('录入企业已有点评',()=>crmReview(st,work),'btn','book'),
+ work.source==='crm-intake'?btn('补充 / 更换作品图片',()=>crmIntake(st,work),'btn secondary','image'):null,btn('记录后续跟进',()=>crmFollowup(st),'btn secondary','tasks')));}
+function crmFollowup(st,existing){
+ const m=crmModal(existing?'修改跟进计划':'新增跟进记录');const content=crmField('沟通记录','textarea',existing?.content||'',{max:3000});const action=crmField('下一步行动','text',existing?.action||'',{max:1000});const owner=crmField('负责人','text',existing?.owner||st.owner||'',{max:80});const due=crmField('跟进日期','date',existing?.due||'');
+ const status=el('select',{'aria-label':'跟进状态'},...['待联系','待收图','待点评','待复练反馈','已完成'].map(s=>el('option',{value:s,selected:s===(existing?.status||'待联系')},s)));
+ m.body.append(el('p',{},st.name),content.wrap,action.wrap,owner.wrap,due.wrap,status,el('div',{class:'row wrap'},btn('取消',m.close,'btn secondary'),btn('保存跟进',()=>crmRun(m,()=>{
+  if(!content.input.value.trim()||!action.input.value.trim()||!owner.input.value.trim()||!due.input.value)throw Error('请填写沟通、行动、负责人和日期');
+  CRM.transaction(o=>{const values={content:content.input.value.trim(),action:action.input.value.trim(),owner:owner.input.value.trim(),due:due.input.value,status:status.value};
+   if(existing){const f=o.followups.find(f=>f.id===existing.id&&f.studentId===st.id);if(!f)throw Error('跟进记录不存在');f.revisions=[...(f.revisions||[]),{content:f.content,action:f.action,owner:f.owner,due:f.due,status:f.status,time:CRM.stamp()}];Object.assign(f,values,{updatedAt:CRM.stamp(),completedAt:values.status==='已完成'?(f.completedAt||CRM.stamp()):null});}
+   else o.followups.unshift({id:CRM.uid('f'),studentId:st.id,...values,createdAt:CRM.stamp(),completedAt:values.status==='已完成'?CRM.stamp():null});
+  });
+  m.close();render();toast('跟进记录已保存。');
+ }))));
+}
+let crmTaskFilter='未完成',crmOwnerFilter='',crmDueFilter='全部';
+function crmTasks(sid){
+ const all=(overlay.followups||[]).filter(f=>!sid||f.studentId===sid);
+ const owner=el('input',{'aria-label':'筛选负责人',placeholder:'负责人',value:crmOwnerFilter,onchange:e=>{crmOwnerFilter=e.target.value;render();}});
+ const status=el('select',{'aria-label':'筛选跟进状态',onchange:e=>{crmTaskFilter=e.target.value;render();}},...['未完成','全部','待联系','待收图','待点评','待复练反馈','已完成'].map(s=>el('option',{value:s,selected:s===crmTaskFilter},s)));
+ const urgency=el('select',{'aria-label':'筛选到期情况',onchange:e=>{crmDueFilter=e.target.value;render();}},...['全部','逾期','今天','未来'].map(s=>el('option',{value:s,selected:s===crmDueFilter},s)));
+ const rows=all.filter(f=>(crmTaskFilter==='全部'||crmTaskFilter==='未完成'&&f.status!=='已完成'||f.status===crmTaskFilter)&&f.owner.includes(crmOwnerFilter)&&(crmDueFilter==='全部'||CRM.dueState(f)===crmDueFilter)).sort((a,b)=>a.due.localeCompare(b.due));
+ return el('section',{class:'crm-band'},el('h2',{},sid?'跟进记录与待办':'服务跟进待办'),el('p',{class:'crm-summary'},'逾期 '+all.filter(f=>CRM.dueState(f)==='逾期').length+' 项 ｜ 今天 '+all.filter(f=>CRM.dueState(f)==='今天').length+' 项 ｜ 未完成 '+all.filter(f=>f.status!=='已完成').length+' 项'),el('div',{class:'row wrap'},status,urgency,owner),
+ ...rows.map(f=>el('article',{class:'crm-task'+(CRM.dueState(f)==='逾期'?' overdue':'')},el('div',{class:'row between'},el('strong',{},student(f.studentId)?.name+' ｜ '+f.status),el('span',{class:'small'},f.due+' ｜ '+f.owner+' ｜ '+CRM.dueState(f))),
+ el('p',{},f.content),el('p',{},'下一步：'+f.action),el('div',{class:'row wrap'},link('查看学员','student/'+f.studentId),btn('修改计划',()=>crmFollowup(student(f.studentId),f),'btn secondary small','tasks'),f.status!=='已完成'?btn('标记完成',()=>{try{CRM.transaction(o=>{const row=o.followups.find(x=>x.id===f.id);row.revisions=[...(row.revisions||[]),{status:row.status,due:row.due,time:CRM.stamp()}];row.status='已完成';row.completedAt=CRM.stamp();});render();}catch(e){toast(e.message);}},'btn secondary small','check'):el('span',{class:'small'},'完成于 '+f.completedAt)))) ,!rows.length?el('p',{class:'hint'},'没有符合条件的跟进事项。'):null);
+}
+function crmDataPage(){
+ const status=el('p',{role:'status',class:'hint'});const input=el('input',{type:'file',accept:'.json,application/json','aria-label':'选择客户中心备份'});
+ const restore=btn('校验并恢复备份',async()=>{try{
+  const file=input.files[0];if(!file||file.size>15*1024*1024)throw Error('请选择15MB以内的客户中心JSON备份');
+  const next=CRM.checkedBackup(JSON.parse(await file.text()),DB);
+  if(!confirm('将替换本机新增作品、点评、学员修改和跟进记录。恢复前将导出当前数据，请确认保留备份。继续恢复？'))return;
+  CRM.exportData();if(!ZM.saveOverlay(next))throw Error('恢复失败，原数据未改变，可能是浏览器空间不足');overlay=next;render();toast('备份已恢复，诊断确认稿需重新核对本机审核记录。');
+ }catch(e){status.textContent=e.message;}});
+ return el('section',{class:'crm-band'},el('h1',{},'数据备份与恢复'),el('p',{},'备份包含本机新增学员、档案修改、作品图片、企业点评和跟进记录。原始课程档案随程序保留。'),
+ btn('导出当前数据备份',()=>{CRM.exportData();status.textContent='已发起下载，请确认浏览器保存成功。';},'btn','book'),el('h3',{},'恢复备份'),input,restore,status,
+ el('p',{class:'hint'},'诊断服务的原始响应与API凭证不在此备份中；跨电脑恢复后，诊断确认稿需在原记录可用时重新核对。企业点评与跟进记录可以独立恢复。'));
+}
+
+let crmWorkFilter={query:'',status:'全部',group:'全部',owner:'',from:'',to:'',page:1};
+function crmWorkRows(){return CRM.students(DB,overlay).flatMap(st=>ZM.worksOf(DB,st.id,overlay,true).map(w=>({...w,student:st,state:CRM.workState(w)})));}
+function crmWorksPage(){
+ const all=crmWorkRows(),f=crmWorkFilter;
+ const rows=all.filter(w=>(f.status==='全部'||f.status===w.state)&&(f.group==='全部'||w.student.group===f.group)&&(!f.owner||String(w.student.owner||'').includes(f.owner))&&
+  (!f.query||[w.student.name,w.student.wechat,w.title,w.task,w.course,w.id,w.studentId].join(' ').toLowerCase().includes(f.query.toLowerCase()))&&
+  (!f.from||CRM.receivedDay(w)&&CRM.receivedDay(w)>=f.from)&&(!f.to||CRM.receivedDay(w)&&CRM.receivedDay(w)<=f.to));
+ const size=20,pages=Math.max(1,Math.ceil(rows.length/size));f.page=Math.min(f.page,pages);
+ const set=(key,value)=>{f[key]=value;f.page=1;};
+ const search=crmField('搜索作品或学员','search',f.query,{placeholder:'姓名、昵称、任务或编号',oninput:e=>set('query',e.target.value)});
+ const state=el('select',{'aria-label':'筛选作品点评状态',onchange:e=>{set('status',e.target.value);render();}},...['全部','待点评','草稿待审','已发布点评'].map(s=>el('option',{value:s,selected:s===f.status},s)));
+ const groups=['全部',...new Set(CRM.students(DB,overlay).map(s=>s.group).filter(Boolean))];
+ const group=el('select',{'aria-label':'筛选班级',onchange:e=>{set('group',e.target.value);render();}},...groups.map(s=>el('option',{value:s,selected:s===f.group},s)));
+ const owner=crmField('服务老师筛选','text',f.owner,{oninput:e=>set('owner',e.target.value)});
+ const from=crmField('收图开始日期','date',f.from,{onchange:e=>set('from',e.target.value)}),to=crmField('收图结束日期','date',f.to,{onchange:e=>set('to',e.target.value)});
+ const panel=el('section',{class:'crm-workspace'},el('div',{class:'row between'},el('h1',{},'作品与点评总表'),el('div',{class:'row wrap'},btn('批量录入企业点评',crmImportDialog,'btn','book'),btn('导出归属对照表',crmExportWorkIndex,'btn secondary','book'))),
+  el('p',{class:'crm-summary'},'全部 '+all.length+' 幅 ｜ 待点评 '+all.filter(w=>w.state==='待点评').length+' 幅 ｜ 草稿待审 '+all.filter(w=>w.state==='草稿待审').length+' 幅 ｜ 已发布点评 '+all.filter(w=>w.state==='已发布点评').length+' 幅'),
+  el('details',{class:'crm-filter-details',open:matchMedia('(min-width:761px)').matches},el('summary',{},'筛选作品'),el('div',{class:'crm-filters'},search.wrap,el('label',{class:'crm-field'},el('span',{},'点评状态'),state),el('label',{class:'crm-field'},el('span',{},'班级'),group),owner.wrap,from.wrap,to.wrap,
+    el('div',{class:'row wrap'},btn('查询',()=>{if(f.from&&f.to&&f.from>f.to){toast('开始日期不能晚于结束日期');return;}render();},'btn secondary','search'),btn('清除筛选',()=>{crmWorkFilter={query:'',status:'全部',group:'全部',owner:'',from:'',to:'',page:1};render();},'btn secondary','reset')))),
+  el('p',{class:'hint'},'筛选结果 '+rows.length+' 幅。收图日期未记录的作品不会匹配日期范围。'));
+ const table=el('table',{class:'crm-work-table'},el('thead',{},el('tr',{},...['作品','学员 / 编号','课程或任务 / 编号','点评状态','实际收图时间','服务老师','处理'].map(t=>el('th',{},t)))));
+ const tbody=el('tbody',{});
+ for(const w of rows.slice((f.page-1)*size,f.page*size)){
+  tbody.append(el('tr',{},el('td',{},w.image?el('img',{src:w.image,alt:workTitle(w),class:'crm-thumb',loading:'eager'}):el('span',{class:'small'},'未归档图片')),
+   el('td',{},link(w.student.name,'student/'+w.studentId),el('small',{class:'crm-code'},w.studentId)),
+   el('td',{},el('strong',{},workTitle(w)),el('small',{class:'crm-code'},w.id)),el('td',{},pill(w.state,w.state==='已发布点评'?'green':'amber')),
+   el('td',{},w.receivedLocal?w.receivedLocal.replace('T',' '):'未记录'),el('td',{},w.student.owner||'未分配'),
+   el('td',{},el('div',{class:'row wrap'},link('处理作品','review/'+w.studentId+'/'+w.id,'textbtn'),btn('录入点评',()=>crmReview(w.student,w),'btn secondary small','book')))));
+ }
+ table.append(tbody);panel.append(el('div',{class:'crm-table-scroll'},table));
+ if(!rows.length)panel.append(el('p',{class:'hint'},'没有符合条件的作品。'));
+ panel.append(el('div',{class:'row between crm-pagination'},el('span',{class:'small'},'第 '+f.page+' / '+pages+' 页，每页20幅'),el('div',{class:'row wrap'},
+ btn('上一页',()=>{f.page--;render();},'btn secondary small','back'),btn('下一页',()=>{f.page++;render();},'btn secondary small','arrow'))));
+ const buttons=panel.querySelectorAll('.crm-pagination button');buttons[0].disabled=f.page<=1;buttons[1].disabled=f.page>=pages;
+ return panel;
+}
+function crmCsvDownload(rows,name){const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"';};const text='\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function crmExportWorkIndex(){crmCsvDownload([['学员编号','学员姓名','作品编号','课程或任务','点评状态'],...crmWorkRows().map(w=>[w.studentId,w.student.name,w.id,workTitle(w),w.state])],'作品归属对照表.csv');}
+function crmImportDialog(){
+ const m=crmModal('批量录入企业点评');m.body.classList.add('crm-import-modal');
+ const headers=['学员编号','作品编号','点评正文','点评来源','原点评时间','核对人'];
+ const template=btn('下载CSV模板',()=>crmCsvDownload([headers,...crmWorkRows().slice(0,3).map(w=>[w.studentId,w.id,'','企业点评系统','',''])],'企业点评导入模板.csv'),'btn secondary','book');
+ const file=el('input',{type:'file',accept:'.csv,text/csv','aria-label':'企业点评CSV文件'});
+ const preview=el('div',{class:'crm-import-preview'}),summary=el('p',{class:'hint',role:'status'});
+ const confirm=el('input',{type:'checkbox','aria-label':'确认批量点评归属'});
+ const selected=new Set();let rows=[],originalRows=[],busy=false;
+ const submit=btn('保存选中项为待审',()=>crmRun(m,()=>{
+  if(busy||!selected.size)throw Error('请先预览并选择有效记录');if(!confirm.checked)throw Error('请确认选中记录的学员、作品和原文归属');
+  const current=CRM.importRows(originalRows,DB,overlay),chosen=current.filter((r,index)=>selected.has(index));
+  if(chosen.some(r=>!r.valid))throw Error('记录已变化或已重复录入，请重新预览');
+  const batchId=CRM.uid('batch');CRM.transaction(o=>{for(const row of chosen)o.drafts.unshift({id:CRM.uid('enterprise'),studentId:row.studentId,workId:row.workId,
+   text:row.text,originalText:row.text,sourceName:row.sourceName,commentedLocal:row.commentedLocal,reviewer:row.reviewer,source:'enterprise-review',style:'企业批量导入',
+   status:'待审',createdAt:CRM.stamp(),praiseDims:[],improveDims:[],progressMode:'none',importBatchId:batchId,importRow:row.row,importFileName:file.files[0]?.name||''});});
+  m.close();go('drafts');render();toast('已导入 '+chosen.length+' 条待审点评，尚未发布。');
+ }),'btn');submit.disabled=true;
+ const load=btn('校验并预览',async()=>{
+  if(busy)return;busy=true;load.disabled=true;submit.disabled=true;confirm.checked=false;selected.clear();preview.replaceChildren();rows=[];originalRows=[];
+  try{
+   const input=file.files[0];if(!input||input.size>1024*1024)throw Error('请选择1MB以内的CSV文件');
+   const encoded=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=()=>reject(Error('文件读取失败'));reader.readAsDataURL(input);});
+   const result=await integrationApi('/api/crm/parse-csv',{file:encoded});originalRows=result.rows;rows=CRM.importRows(originalRows,DB,overlay);
+   const table=el('table',{class:'crm-import-table'},el('thead',{},el('tr',{},...['选择','CSV行','学员 / 作品','原点评','结果'].map(v=>el('th',{},v)))));const body=el('tbody',{});
+   rows.forEach((row,index)=>{const box=el('input',{type:'checkbox','aria-label':'选择第'+row.row+'行',disabled:!row.valid,onchange:e=>{if(e.target.checked)selected.add(index);else selected.delete(index);submit.disabled=!selected.size;confirm.checked=false;}});
+    body.append(el('tr',{},el('td',{},box),el('td',{},String(row.row)),el('td',{},row.studentName+' ｜ '+row.workTitle),el('td',{class:'crm-import-text'},row.text),el('td',{},row.problem||'有效，待选择')));});
+   table.append(body);preview.append(el('div',{class:'crm-table-scroll'},table));summary.textContent='共 '+rows.length+' 条，有效 '+rows.filter(r=>r.valid).length+' 条；无效或重复 '+rows.filter(r=>!r.valid).length+' 条。';m.error.textContent='';
+  }catch(e){m.error.textContent=e.message;summary.textContent='未导入任何记录。';}
+  finally{busy=false;load.disabled=false;}
+ },'btn secondary','search');
+ file.onchange=()=>{originalRows=[];rows=[];selected.clear();preview.replaceChildren();confirm.checked=false;submit.disabled=true;summary.textContent='文件已改变，请重新校验。';};
+ m.body.append(el('p',{},'使用学员编号与作品编号明确关联；原点评时间可空，其他列必填。'),el('div',{class:'row wrap'},template,btn('下载作品归属对照表',crmExportWorkIndex,'btn secondary','book')),file,load,summary,preview,
+ el('label',{class:'row'},confirm,el('span',{},'我已核对选中记录的学员、作品与点评原文')),el('div',{class:'row wrap'},btn('取消',m.close,'btn secondary'),submit));
+ if(!INTEGRATION_LOCAL){load.disabled=true;summary.textContent='批量CSV解析需要从本机启动入口打开客户中心。';}
+}
+
+if (!location.hash) history.replaceState(null, '', '#/worklist');
 integrationRefresh();
 </script>
 </body>

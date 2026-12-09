@@ -12,9 +12,10 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from 诊断流程 import Workflow, REVIEW_KEYS, now, review_complete, save_json
+from 批量点评解析 import parse_enterprise_csv
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '2026.12.09-integrated-v1'
+VERSION = '2026.12.09-crm-v3'
 APP = 'zhumeng-integrated'
 
 
@@ -209,7 +210,9 @@ def handler_for(integration):
                 payload = json.loads(self.rfile.read(length))
                 if not isinstance(payload, dict):
                     raise ValueError('请求格式错误')
-                if self.path == '/api/context':
+                if self.path == '/api/crm/parse-csv':
+                    result = parse_enterprise_csv(payload.get('file'))
+                elif self.path == '/api/context':
                     result = integration.register(payload)
                 elif self.path == '/api/diagnose':
                     result = integration.diagnose(payload)

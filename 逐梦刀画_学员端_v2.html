@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FKWtKrnK7/IXcUsHVM+8gAT6s6MnLLA4aY3PsfLMxhI='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zh01mCKdVaAcZFdOiyuwWlMiDevaKdxDX/p9JM0628Q='; style-src 'unsafe-inline'; img-src data: blob: 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="逐梦刀画学员端 v2：由 19群-38期 Excel 归档数据驱动，展示学员个人画像、成长档案与个性化点评。数据仅保存在本机。">
 <title>逐梦刀画 · 学员端 v2</title>
@@ -34,6 +34,11 @@ small{font-size:15.5px}
 .avatar{width:60px;height:60px;font-size:26px}
 .work-img img{height:240px}.work-img.tall img{height:340px}
 .content{padding:22px 20px 130px}
+.crm-band{padding:20px 0;border-top:1px solid var(--line);margin-top:20px}.crm-band h2,.crm-band h3{margin-bottom:12px}.crm-band>.row{margin:12px 0}.crm-modal{position:fixed;inset:0;background:#30273566;z-index:70;display:grid;place-items:center;padding:16px}.crm-modal-body{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--white);padding:24px;border-radius:8px}.crm-modal-body h2{font-size:20px}.crm-field{display:flex;flex-direction:column;gap:5px;margin:12px 0;font-size:13px}.crm-field input,.crm-field textarea,.crm-band input{border:1px solid var(--line);padding:9px 11px;border-radius:5px;background:var(--white);color:var(--ink);min-width:0}.crm-field textarea{min-height:110px}.crm-upload-preview{display:block;max-width:100%;max-height:320px;object-fit:contain;margin:12px auto}.crm-task{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.work-img img,.work-img.tall img{object-fit:contain;background:#f0f3f1}.crm-band p,.crm-modal-body p{overflow-wrap:anywhere}.crm-modal-body .row{gap:10px}.crm-modal-body input[type=checkbox]{width:18px;height:18px;flex-shrink:0}.crm-band button,.crm-modal button{border-radius:6px}.crm-band [hidden],.crm-modal [hidden]{display:none!important}@media(max-width:760px){.crm-modal{padding:8px}.crm-modal-body{padding:16px}.crm-task .between{align-items:flex-start;flex-wrap:wrap}.crm-band>.row{flex-wrap:wrap}.crm-band input{max-width:100%}}
+.topbar{gap:12px;flex-wrap:wrap}.top-actions{min-width:0;flex-wrap:wrap}.top-actions .btn{flex-shrink:0;white-space:nowrap}.demo-note{overflow-wrap:anywhere}.breadcrumb{min-width:100px}.brandname,.brand-en{letter-spacing:0!important}@media(max-width:760px){.top-actions{width:100%}.top-actions .demo-note{flex:1;min-width:0}.top-actions .btn{min-width:90px}}
+.crm-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin:12px 0}.crm-filters input,.crm-filters select{width:100%}.crm-filters>.row{align-self:end;margin:12px 0}.crm-summary{font-size:13px;color:#43665b;padding:12px 0}.crm-workspace>.between{gap:12px;flex-wrap:wrap}.crm-table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);margin:14px 0}.crm-work-table,.crm-import-table{border-collapse:collapse;width:100%;font-size:13px;min-width:900px}.crm-work-table th,.crm-work-table td,.crm-import-table th,.crm-import-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere;max-width:260px}.crm-work-table th,.crm-import-table th{background:#eeeaf1;font-size:12px;white-space:nowrap}.crm-thumb{width:84px;height:70px;object-fit:contain;background:#f0f3f1;display:block}.crm-code{display:block;color:var(--muted);font-size:11px;word-break:break-all}.crm-pagination{gap:12px}.crm-task.overdue{border-left:3px solid #a66b36;padding-left:12px;background:#fff8ee}.crm-import-modal{width:min(1060px,100%)}.crm-import-preview{min-width:0}.crm-import-text{white-space:pre-wrap;max-height:200px}.crm-import-modal .crm-table-scroll{max-height:350px}.crm-import-modal>input{max-width:100%;margin:12px 0}.crm-import-modal .row{flex-wrap:wrap}@media(max-width:760px){.crm-filters{grid-template-columns:1fr 1fr}.crm-pagination{flex-wrap:wrap}.crm-work-table,.crm-import-table{font-size:12px;min-width:800px}}@media(max-width:420px){.crm-filters{grid-template-columns:1fr}.crm-workspace h1{font-size:24px}}
+.crm-filter-details>summary{cursor:pointer;color:var(--purple);font-size:13px;padding:8px 0}@media(max-width:760px){.crm-work-table{min-width:0;display:block}.crm-work-table thead{display:none}.crm-work-table tbody{display:block}.crm-work-table tr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:5px 10px;padding:12px 8px;border-bottom:1px solid var(--line)}.crm-work-table td{display:block;max-width:none;padding:0;border:0;min-width:0}.crm-work-table td:first-child{grid-column:1;grid-row:1 / span 3}.crm-work-table td:nth-child(2),.crm-work-table td:nth-child(3),.crm-work-table td:nth-child(4){grid-column:2}.crm-work-table td:nth-child(5),.crm-work-table td:nth-child(6),.crm-work-table td:nth-child(7){grid-column:1 / -1}.crm-work-table td:nth-child(5):before{content:'收图：';color:var(--muted)}.crm-work-table td:nth-child(6):before{content:'服务老师：';color:var(--muted)}.crm-work-table td:nth-child(7){padding-top:6px}.crm-work-table .pill{white-space:normal}.crm-thumb{width:84px;height:80px}}
+
 </style></head><body><div id="app"></div>
 <div id="notice" class="toast" role="status" aria-live="polite"></div>
 <noscript>请使用支持 JavaScript 的浏览器打开。页面无外部网络依赖，数据仅保存在本机。</noscript>
@@ -145,7 +150,7 @@ const ZM = (() => {
 
   /* ---------- 3. 学员画像 + 进步轨迹 ---------- */
   function parseRecord(c) {
-    return c.source === 'diagnosis-confirmed'
+    return ['diagnosis-confirmed','enterprise-review'].includes(c.source)
       ? {praise:'', improve:c.text, praiseDims:[], improveDims:c.improveDims || []}
       : parseCritique(c.text);
   }
@@ -187,12 +192,12 @@ const ZM = (() => {
   }
   /* 画像：基本情况 + 提交节奏 + 维度统计 + 高频问题 + 已见改善 */
   function buildProfile(db, studentId, overlay, includeDrafts) {
-    const student = db.students.find(s => s.id === studentId);
+    const student = [...db.students,...(overlay?.students||[])].map(s=>({...s,...(overlay?.studentUpdates?.[s.id]||{}),id:s.id})).find(s => s.id === studentId);
     if (!student) return null;
     const works = worksOf(db, studentId, overlay, includeDrafts);
     const daily = db.daily.find(d => d.studentId === studentId);
     const notes = notesOf(db, studentId);
-    const crits = works.flatMap(w => w.critiques.map(c => ({
+    const crits = works.flatMap(w => w.critiques.filter(c=>!['ai-draft','diagnosis-confirmed','enterprise-review'].includes(c.source)||c.status==='已发送').map(c => ({
       work: w, crit: c, parsed: parseRecord(c), date: c.commentedAt || w.collectedAt
     })));
     const praiseCount = {}, improveCount = {}, improveWeight = {};
@@ -320,7 +325,7 @@ const ZM = (() => {
   /* ---------- 5. 运行时数据（localStorage overlay，两端共享） ---------- */
   const OVERLAY_KEY = 'zhumeng-db-runtime-v2';
   /* v2 结构：drafts（点评草稿）+ works（收图登记的新作品）。v1 自动迁移。 */
-  function freshOverlay() { return { version: 2, drafts: [], works: [] }; }
+  function freshOverlay() { return { version: 2, drafts: [], works: [], students: [], studentUpdates: {}, followups: [] }; }
   function loadOverlay() {
     try {
       const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(OVERLAY_KEY) : null;
@@ -363,7 +368,7 @@ const ZM = (() => {
     for (const d of drafts) {
       if (includeDrafts || d.status === '已发送') {
         base.push({ id: d.id, workId: d.workId, studentId: d.studentId,
-                    commentedAt: d.createdAt, status: d.status, source: d.source || 'ai-draft',
+                    commentedAt: d.commentedLocal || (d.source==='enterprise-review' ? '' : d.createdAt), status: d.status, source: d.source || 'ai-draft',
                     style: d.style, text: d.text, praiseDims: d.praiseDims, improveDims: d.improveDims });
       }
     }
@@ -432,7 +437,7 @@ const AUTH_KEY = 'zhumeng-auth-v2';
 function currentId() {
   let id = null;
   try { id = sessionStorage.getItem(AUTH_KEY); } catch (_) {}
-  return DB.students.some(s => s.id === id) ? id : null;
+  return CRM.students(DB,overlay).some(s => s.id === id) ? id : null;
 }
 function signIn(id) { try { sessionStorage.setItem(AUTH_KEY, id); } catch (_) {} go('home'); render(); }
 function signOut() { try { sessionStorage.removeItem(AUTH_KEY); } catch (_) {} location.hash = '#/home'; render(); toast('已退出。再次进入需要重新验证身份'); }
@@ -445,7 +450,7 @@ function renderGate() {
   const tryIn = () => {
     const nm = nameIn.value.trim().replace(/\s+/g, '');
     if (!nm) { err.textContent = '请输入姓名'; return; }
-    const st = DB.students.find(s => s.name === nm || (s.alias && s.alias === nm));
+    const st = CRM.students(DB,overlay).find(s => s.name === nm || (s.alias && s.alias === nm));
     if (!st) { err.textContent = '姓名未找到。请核对（需与报名登记一致）'; return; }
     signIn(st.id);
   };
@@ -470,7 +475,7 @@ function workImage(w, tall) {
 }
 function dateShort(t) { return (t || '').slice(5, 16); }
 function critiqueCard(db, crit) {
-  const isDraft = ['ai-draft','diagnosis-confirmed'].includes(crit.source);
+  const isDraft = ['ai-draft','diagnosis-confirmed','enterprise-review'].includes(crit.source);
   const parsed = ZM.parseRecord(crit);
   const dims = [...new Set([...parsed.praiseDims.filter(d => !parsed.improveDims.includes(d)).map(d => d + ' ✓'), ...parsed.improveDims.map(d => d + ' ↑')])];
   return el('article', { class: 'critique-card' + (isDraft ? ' draft' : '') },
@@ -519,7 +524,7 @@ function pageArchive(profile, db) {
   const items = [];
   for (const w of profile.works) {
     items.push({ sk: w.sortKey || 0, dateText: workDate(w), kind: '作品提交', title: '提交了 ' + workTitle(w), body: '从学习群发到老师，归档进个人成长档案。', work: w, grow: false });
-    for (const c of w.critiques) items.push({ sk: (w.sortKey || 0) + 0.5, dateText: dateShort(c.commentedAt) || workDate(w), kind: '老师点评', title: (['ai-draft','diagnosis-confirmed'].includes(c.source) ? '老师给了新点评' : '老师点评了这幅作品'), body: c.text, work: w, crit: c, grow: true });
+    for (const c of w.critiques) items.push({ sk: (w.sortKey || 0) + 0.5, dateText: dateShort(c.commentedAt) || workDate(w), kind: '老师点评', title: (['ai-draft','diagnosis-confirmed','enterprise-review'].includes(c.source) ? '老师给了新点评' : '老师点评了这幅作品'), body: c.text, work: w, crit: c, grow: true });
   }
   items.sort((x, y) => x.sk - y.sk);
   return el('div', {},
@@ -726,6 +731,61 @@ async function integrationRefresh() {
 }
 window.addEventListener('storage',e=>{if(e.key===ZM.OVERLAY_KEY)integrationRefresh();});
 window.addEventListener('focus',()=>integrationRefresh());
+
+const CRM = (()=>{
+ const clone=x=>JSON.parse(JSON.stringify(x));
+ const uid=prefix=>prefix+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+ const stamp=()=>new Date().toISOString();
+ function normalized(o){return {...o,students:o.students||[],followups:o.followups||[],studentUpdates:o.studentUpdates||{}};}
+ function students(db,o){const updates=o.studentUpdates||{};return [...db.students,...(o.students||[])].map(s=>({...s,...updates[s.id],id:s.id}));}
+ function transaction(fn){const previous=overlay;const next=normalized(clone(overlay));fn(next);if(!ZM.saveOverlay(next))throw Error('保存失败，可能是浏览器空间不足。原记录未更改，请先导出备份。');overlay=next;return next;}
+ function checkedBackup(input,db){
+  if(!input||input.app!=='zhumeng-crm-backup'||input.version!==1)throw Error('不是有效的客户中心备份');
+  const o=normalized(input.overlay||{});
+  if(o.version!==2||!['drafts','works','students','followups'].every(k=>Array.isArray(o[k])))throw Error('备份结构不完整');
+  const baseIds=new Set(db.students.map(s=>s.id)),studentIds=new Set(baseIds),workIds=new Set(db.works.map(w=>w.id));
+  const text=(v,max)=>typeof v==='string'&&v.length<=max;
+  for(const s of o.students){if(!text(s.id,100)||!s.id.startsWith('s-')||studentIds.has(s.id)||!text(s.name,80)||!s.name.trim())throw Error('学员记录重复或无效');studentIds.add(s.id);}
+  for(const [id,u] of Object.entries(o.studentUpdates)){if(!studentIds.has(id)||!u||typeof u!=='object'||Array.isArray(u)||Object.keys(u).some(k=>!['name','wechat','alias','group','cohort','stage','owner','serviceStatus','memo','updatedAt'].includes(k))||Object.values(u).some(v=>!text(v,1500)))throw Error('学员修改记录无效');}
+  for(const w of o.works){if(!text(w.id,100)||!w.id.startsWith('w-')||workIds.has(w.id)||!studentIds.has(w.studentId)||!text(w.title,300))throw Error('作品编号或归属无效');
+   if(w.image!=null&&(!text(w.image,1600000)||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(w.image)))throw Error('作品图片无效');workIds.add(w.id);}
+  const works=[...db.works,...o.works],draftIds=new Set();
+  for(const d of o.drafts){const w=works.find(w=>w.id===d.workId);if(!text(d.id,100)||draftIds.has(d.id)||!w||w.studentId!==d.studentId||!text(d.text,10000)||!['待审','改后发','已发送','需重新审核'].includes(d.status)||!Array.isArray(d.praiseDims)||!Array.isArray(d.improveDims))throw Error('点评记录或作品关联无效');draftIds.add(d.id);}
+  const follows=new Set();
+  for(const f of o.followups){if(!text(f.id,100)||follows.has(f.id)||!studentIds.has(f.studentId)||!text(f.content,3000)||!text(f.action,1000)||!text(f.owner,80)||!['待联系','待收图','待点评','待复练反馈','已完成'].includes(f.status)||!/^\d{4}-\d{2}-\d{2}$/.test(f.due))throw Error('跟进记录无效');follows.add(f.id);}
+  return clone(o);
+ }
+ function exportData(){const backup={app:'zhumeng-crm-backup',version:1,exportedAt:stamp(),baseline:'f0a58b7d12dc0e07b3e997f3bb6fbd9f4435ab35',overlay:normalized(clone(overlay))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='逐梦客户中心备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);return backup;}
+ function workState(w){const managed=c=>['ai-draft','diagnosis-confirmed','enterprise-review'].includes(c.source);if(w.critiques?.some(c=>managed(c)&&c.status!=='已发送'))return '草稿待审';return w.critiques?.some(c=>!managed(c)||c.status==='已发送')?'已发布点评':'待点评';}
+ function localDay(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+ function dueState(f){return f.status==='已完成'?'已完成':f.due<localDay()?'逾期':f.due===localDay()?'今天':'未来';}
+ function receivedDay(w){return /^\d{4}-\d{2}-\d{2}/.test(w.receivedLocal||'')?w.receivedLocal.slice(0,10):'';}
+ function validReviewDate(text){
+  if(!text)return true;
+  if(!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?$/.test(text))return false;
+  const parsed=new Date(text.slice(0,10)+'T00:00:00Z');
+  if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==text.slice(0,10))return false;
+  const time=text.slice(11).split(':').map(Number);return !time.length||!text.slice(11)||(time[0]<24&&time[1]<60&&(time.length<3||time[2]<60));
+ }
+ function importRows(rows,db,o){
+  const works=ZM.allWorks(db,o),people=students(db,o),seen=new Set();
+  return rows.map((row,index)=>{
+   const get=k=>typeof row[k]==='string'?row[k].trim():'';
+   const sid=get('学员编号'),wid=get('作品编号'),text=get('点评正文'),source=get('点评来源'),date=get('原点评时间'),reviewer=get('核对人');
+   const st=people.find(s=>s.id===sid),work=works.find(w=>w.id===wid);let problem='';
+   if(!st)problem='学员编号不存在';else if(!work)problem='作品编号不存在';else if(work.studentId!==sid)problem='作品不属于该学员';
+   else if(!text||text.length>10000)problem='点评正文为空或超过10000字';else if(!source||source.length>100)problem='请填写100字以内的来源';else if(!reviewer||reviewer.length>80)problem='请填写80字以内的核对人';
+   else if(!validReviewDate(date))problem='原点评时间请用有效的YYYY-MM-DD或YYYY-MM-DD HH:mm';
+   const key=JSON.stringify([wid,text]);
+   if(!problem&&(seen.has(key)||o.drafts.some(d=>d.workId===wid&&d.text.trim()===text)||db.critiques.some(d=>d.workId===wid&&d.text.trim()===text)))problem='重复点评，已跳过';
+   if(!problem)seen.add(key);
+   return {row:index+2,studentId:sid,workId:wid,text,sourceName:source,commentedLocal:date.replace(' ','T'),reviewer,
+    studentName:st?.name||sid,workTitle:work?.title||work?.task||wid,problem,valid:!problem};
+  });
+ }
+ return {clone,uid,stamp,normalized,students,transaction,checkedBackup,exportData,workState,localDay,dueState,receivedDay,importRows};
+})();
 
 if (!location.hash) history.replaceState(null, '', '#/home');
 integrationRefresh();
